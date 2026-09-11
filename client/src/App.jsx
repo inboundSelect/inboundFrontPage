@@ -8,7 +8,7 @@ import DemoModal from './components/DemoModal';
 import HomePage from './pages/HomePage';
 import AgenciesPage from './pages/AgenciesPage';
 import AgentsPage from './pages/AgentsPage';
-import MarketplacePage from './pages/MarketplacePage';
+import VoicemailLeadsPage from './pages/VoicemailLeadsPage';
 import PricingPage from './pages/PricingPage';
 import TrustPage from './pages/TrustPage';
 import ContactPage from './pages/ContactPage';
@@ -31,7 +31,7 @@ const PAGES = {
   home: HomePage,
   agencies: AgenciesPage,
   agents: AgentsPage,
-  marketplace: MarketplacePage,
+  leads: VoicemailLeadsPage,
   pricing: PricingPage,
   trust: TrustPage,
   contact: ContactPage,
@@ -43,7 +43,7 @@ const TITLES = {
   home: 'InboundSelect — Every call your agency pays for, answered by the right agent',
   agencies: 'For Agencies — InboundSelect',
   agents: 'For Agents — InboundSelect',
-  marketplace: 'Lead Marketplace — InboundSelect',
+  leads: 'Voicemail Leads — InboundSelect',
   pricing: 'Pricing — InboundSelect',
   trust: 'Trust & Safety — InboundSelect',
   contact: 'Contact Us — InboundSelect',

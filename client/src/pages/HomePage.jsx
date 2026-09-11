@@ -2,7 +2,7 @@ import Lede from '../components/Lede';
 import Faq from '../components/Faq';
 import CtaBand from '../components/CtaBand';
 import CallStage from '../components/CallStage';
-import { MARKETPLACE_SPLIT } from '../lib/site';
+import { LEADS_SPLIT } from '../lib/site';
 import {
   IconArrowRight, IconCheck, IconPhone, IconPhoneIn, IconUser, IconTag,
   IconUsers, IconPlus, IconInfo, IconBuilding, IconShield, IconLock, IconEye,
@@ -117,19 +117,19 @@ const FAQS = [
   },
   {
     q: 'What happens if none of our agents are free?',
-    a: 'The caller can leave a message, and the call is kept. You can then list it in the Lead Marketplace so another agent can pick it up and pay you for it, instead of it going to waste.',
+    a: 'The caller leaves a message and the call is kept. You can put that message up as a Voicemail Lead at a price you set, and one of your own agents can listen to it and pay you for it, instead of it going to waste.',
   },
   {
     q: 'Who decides what our agents pay us?',
     a: 'You do. You set the monthly amount, the amount per call, or both. It goes into your account. There is no fixed agent price and we take no share of it.',
   },
   {
-    q: 'Do we need to bring our own phone service?',
-    a: 'Only if you want to. Use your own provider and there is no fee for it. If you would rather not deal with any of that, we will set up and look after the numbers for a flat monthly amount, and pass on call minutes at exactly what they cost us.',
+    q: 'Whose phone service do the calls run on?',
+    a: 'Yours. You connect your own Twilio account and the numbers stay in your name, so your phone company bills you directly and we are never in the middle of it. There is no fee from us for any of that.',
   },
   {
     q: 'How long are we tied in for?',
-    a: 'Month to month if you pay monthly. Paying for a year up front costs ten months instead of twelve, but that is your choice, not a requirement.',
+    a: 'Month to month, and only month to month. There is no yearly contract to sign and no minimum term.',
   },
 ];
 
@@ -399,12 +399,13 @@ function HomePage({ onNavigate, onOpenModal }) {
               <p className="earn__num">02</p>
               <h3 className="earn__title">Calls your team cannot get to</h3>
               <p className="earn__text">
-                Not every call gets worked, and the ones that do not are usually written off.
-                Instead, list them in the Lead Marketplace at a price you choose. Other agents
-                on the platform buy them, and <strong>what would have been nothing becomes something</strong>.
+                When nobody is free the caller leaves a message, and that message is usually
+                written off. Instead, put it up as a Voicemail Lead at a price you choose.
+                Your own agents listen to it and buy the ones they want, and{' '}
+                <strong>what would have been nothing becomes something</strong>.
               </p>
               <p className="earn__foot">
-                Your agency keeps {MARKETPLACE_SPLIT.agency} of each sale. We keep {MARKETPLACE_SPLIT.platform}.
+                Your agency keeps {LEADS_SPLIT.agency} of each sale. We keep {LEADS_SPLIT.platform}.
               </p>
             </article>
           </div>
@@ -469,7 +470,7 @@ function HomePage({ onNavigate, onOpenModal }) {
                 {[
                   'Decide what your agents pay and keep all of it',
                   'Send calls only to agents licensed for that state and product',
-                  'Sell the calls nobody could get to, at your price',
+                  'Sell the messages nobody got back to, at your price',
                   'See what every call cost and what it earned',
                 ].map((t) => (
                   <p key={t} className="whoc__row">
@@ -498,7 +499,7 @@ function HomePage({ onNavigate, onOpenModal }) {
                   'Join an agency already on the platform',
                   'Choose your states and the products you sell',
                   'Take live calls from people who rang in themselves',
-                  'Buy extra leads from the marketplace on quiet days',
+                  'Buy voicemail leads from your agency on quiet days',
                 ].map((t) => (
                   <p key={t} className="whoc__row">
                     <span className="whoc__mark"><IconCheck size={13} /></span>

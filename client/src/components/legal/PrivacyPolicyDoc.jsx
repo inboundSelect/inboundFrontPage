@@ -1,258 +1,305 @@
-import { APP_NAME, LEGAL_ENTITY, ADDRESS, WEBSITE, CONTACT_EMAIL } from './legalMeta';
+import { LEGAL_ENTITY, WEBSITE, CONTACT_EMAIL, PHONE } from './legalMeta';
 
 function PrivacyPolicyDoc({ onNavigate }) {
   return (
     <>
       <p>
-        This Privacy Policy describes how {LEGAL_ENTITY} (&ldquo;{APP_NAME},&rdquo; &ldquo;we,&rdquo;
-        &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects, uses, shares, and protects information in
-        connection with the {APP_NAME} platform, available at{' '}
-        <a href={WEBSITE}>{WEBSITE}</a> and related applications, dashboards, and services
-        (collectively, the &ldquo;Platform&rdquo;).
+        This Privacy Policy explains how {LEGAL_ENTITY}, doing business as Inbound Select
+        (&ldquo;Inbound Select,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;),
+        collects, uses, discloses, and protects information in connection with{' '}
+        <a href={WEBSITE} target="_blank" rel="noopener noreferrer">inboundselect.com</a> and the
+        related applications, dashboards, call-routing tools, internal Voicemail Leads feature, and
+        services (collectively, the &ldquo;Platform&rdquo;).
       </p>
       <p>
-        {APP_NAME} provides inbound call routing, tracking, billing, and performance analytics
-        infrastructure for insurance agencies and licensed insurance agents. By accessing or using
-        the Platform, you agree to the practices described in this Privacy Policy.
+        Inbound Select provides technology infrastructure to insurance agencies and licensed
+        insurance professionals. Agencies generally determine why caller information is collected
+        and how it is used. Inbound Select processes that information to provide the Platform and
+        also processes limited information for its own business purposes, including billing,
+        security, fraud prevention, support, legal compliance, and enforcement of its agreements.
       </p>
 
       <h2>1. Who this policy covers</h2>
-      <p>This policy applies to:</p>
       <ul>
-        <li>Agencies and IMOs that operate a tenant account on the Platform.</li>
-        <li>Agents who register under an agency, accept calls, and use Platform features.</li>
+        <li>Agencies, IMOs, FMOs, administrators, and other organizations using the Platform.</li>
+        <li>Agents and other authorized users registered under an Agency.</li>
         <li>Visitors to our public website.</li>
+        <li>Individuals whose calls or related information are processed through an Agency&rsquo;s use of the Platform.</li>
       </ul>
       <p>
-        <strong>Callers.</strong> Individuals who place inbound calls to phone numbers managed
-        through the Platform are customers or prospects of the agency that owns the number, not of{' '}
-        {APP_NAME}. The agency is the data controller for caller information; {APP_NAME} processes
-        that information on the agency&rsquo;s behalf as a service provider. Callers with questions
-        about their data should contact the agency they called.
+        Callers are generally customers or prospects of the Agency associated with the tracking
+        number they called, not customers of Inbound Select. Callers should normally direct
+        requests about the Agency&rsquo;s use of their information to that Agency. Inbound Select
+        will assist Agencies with verified requests as required by law and contract.
       </p>
 
       <h2>2. Information we collect</h2>
 
-      <h3>2.1 Account and profile information</h3>
+      <h3>2.1 Account and business information</h3>
       <p>
-        When you register, we collect your name, email address, phone number, business name, role
-        (agency or agent), referral relationships within your agency&rsquo;s organizational
-        hierarchy, insurance licensing details, and the U.S. states and insurance products you are
-        authorized to work.
+        We may collect names, email addresses, phone numbers, business names, roles, referral and
+        hierarchy relationships, account identifiers, login and authentication records,
+        insurance-license details, authorized states and products, preferences, support
+        communications, and administrative audit logs.
       </p>
 
       <h3>2.2 Payment and billing information</h3>
       <p>
-        Payments are processed by Stripe, Inc. We do not store full payment card numbers on our
-        servers. We receive and store transaction records, wallet balances, wallet ledger entries,
-        subscription status, invoice history, and Stripe account identifiers necessary to operate
-        billing. Stripe&rsquo;s handling of your payment data is governed by the{' '}
-        <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">
-          Stripe Privacy Policy
-        </a>.
+        Payments may be processed through Stripe or another payment provider. We generally do not
+        store complete payment-card numbers. We may receive and store transaction records, Wallet
+        balances, ledger entries, subscription status, seat counts, invoice history, refunds,
+        chargeback information, payment-provider identifiers, and related billing data.
       </p>
 
-      <h3>2.3 Telephony and call data</h3>
+      <h3>2.3 Call and telephony information</h3>
       <p>
-        Call routing and voice services are provided through Twilio, Inc. For each call handled by
-        the Platform we process: the caller&rsquo;s phone number, the dialed tracking number, call
-        timestamps, call duration, routing outcomes, the agent who accepted the call, and associated
+        For calls handled through the Platform, we may process the caller&rsquo;s phone number,
+        dialed number, timestamps, duration, routing attempts, connection status, agent assignment,
+        caller state, product category, disposition, notes, campaign-tracking values, and associated
         billing events.
       </p>
+
+      <h3>2.4 Call recordings and transcripts</h3>
       <p>
-        <strong>Call recordings.</strong> Calls routed through the Platform may be recorded for
-        quality assurance, dispute resolution, and compliance purposes. Recordings are initiated
-        under the configuration and legal responsibility of the agency operating the tracking number.
-        Agencies are responsible for providing all legally required recording disclosures and
-        obtaining all legally required consents from callers under applicable federal and state law.
+        Calls may be recorded or transcribed when enabled by the Agency. Recording laws may apply to
+        inbound and outbound calls and may require disclosure or consent from one or all
+        participants. The Agency controls the decision to record and is responsible for providing
+        legally sufficient disclosures, obtaining required consents, configuring recording, and
+        complying with applicable law. Inbound Select may store, transmit, display, or provide access
+        to recordings and transcripts as part of the Platform.
       </p>
 
-      <h3>2.4 Advertising performance data (Google Ads API and Meta Marketing API)</h3>
+      <h3>2.5 Follow-up and internal Voicemail Leads information</h3>
       <p>
-        If an agency chooses to connect its advertising accounts, we collect campaign-level
-        performance data on a read-only basis:
+        The Platform may allow an Agency and its Agents to create follow-up records or make Voicemail
+        Lead Listings available through the internal Voicemail Leads feature. A Voicemail Lead Listing
+        is a record of an inbound call placed to that Agency&rsquo;s own tracking number that was not
+        answered by an Agent and on which the caller left a recorded voice message of at least five
+        seconds. Information is available only to eligible Agents registered within the same Agency
+        organization that supplied the record. The Platform does not make Voicemail Lead Listings
+        available to another Agency or to Agents outside the originating Agency organization.
+        Depending on the listing and Agency configuration, information made available may include the
+        consumer&rsquo;s phone number, inquiry date and time, state, product category, call outcome,
+        notes, recording or transcript, consent information, suppression status, and related metadata.
       </p>
-      <ul>
-        <li>
-          <strong>Google Ads.</strong> With your authorization via Google OAuth, we access the Google
-          Ads API using the read-only <code>adwords</code> scope to retrieve campaign names,
-          impressions, clicks, cost, and conversion metrics. We do not create, modify, or delete
-          campaigns, ads, or budgets.
-        </li>
-        <li>
-          <strong>Meta (Facebook and Instagram) Ads.</strong> With your authorization, we access the
-          Meta Marketing API using the <code>ads_read</code> permission to retrieve ad account
-          metadata and campaign-level performance metrics such as spend, impressions, and clicks. We
-          do not create, modify, or delete campaigns, ads, or budgets.
-        </li>
-      </ul>
       <p>
-        This data is cached on our servers, refreshed on a scheduled basis, and displayed only to the
-        connecting agency and its authorized users, matched against the agency&rsquo;s own call
-        outcomes using campaign tracking parameters (UTM values).
+        An inbound call does not automatically authorize every later call, text, or other
+        communication. The originating Agency and its Agents are responsible for determining whether
+        follow-up communication is lawful and consistent with the consumer&rsquo;s permissions,
+        disclosures, opt-outs, and applicable Do-Not-Call rules.
       </p>
 
-      <h3>2.5 Usage and technical information</h3>
+      <h3>2.6 Advertising and integration data</h3>
       <p>
-        We collect log data, device and browser type, IP address, pages viewed, feature interactions,
-        and diagnostic information used to secure and improve the Platform.
+        If an Agency connects Google Ads, Meta Ads, a calendar, CRM, or another integration, we may
+        receive account identifiers, campaign names, spend, impressions, clicks, conversions,
+        calendar information, or other data authorized by the Agency. Google and Meta advertising
+        access is intended to be read-only unless we clearly state otherwise.
+      </p>
+
+      <h3>2.7 Usage, device, and website information</h3>
+      <p>
+        We may collect IP address, browser and device type, operating system, pages viewed, feature
+        interactions, session information, authentication cookies, diagnostic logs, security events,
+        approximate location derived from IP address, and similar technical information.
       </p>
 
       <h2>3. How we use information</h2>
-      <p>We use the information described above to:</p>
       <ul>
-        <li>Provide, operate, and maintain the Platform, including real-time call routing, agent eligibility checks, and call bridging.</li>
-        <li>Process wallet transactions, subscriptions, connection fees, and marketplace purchases.</li>
-        <li>Display performance analytics, including joining advertising campaign metrics with call outcomes for the connecting agency.</li>
-        <li>Maintain organizational hierarchy visibility so agencies see the activity of their own agents.</li>
-        <li>Detect, investigate, and prevent fraud, abuse, and security incidents.</li>
-        <li>Comply with legal obligations, enforce our Terms of Service, and resolve disputes.</li>
-        <li>Communicate with you about your account, service updates, and support requests.</li>
+        <li>Provide, operate, maintain, and improve call routing, recording, billing, Voicemail Leads, analytics, and administrative features.</li>
+        <li>Confirm eligibility, state licensing settings, routing rules, and organizational access.</li>
+        <li>Process subscriptions, Wallet transactions, usage charges, Voicemail Lead transactions, invoices, and payment disputes.</li>
+        <li>Display call, campaign, and performance analytics to authorized users.</li>
+        <li>Enable Agency-directed follow-up workflows and internal Voicemail Lead transactions within the originating Agency organization.</li>
+        <li>Provide customer support and communicate about accounts or service changes.</li>
+        <li>Detect and prevent fraud, abuse, unauthorized access, and security incidents.</li>
+        <li>Comply with law, respond to legal process, enforce agreements, and resolve disputes.</li>
+        <li>Create aggregated or de-identified information for analytics, capacity planning, and product improvement.</li>
       </ul>
       <p>
-        We do not sell personal information. We do not use advertising data obtained through the
-        Google Ads API or Meta Marketing API for advertising targeting, model training, credit
-        decisions, or any purpose other than displaying analytics to the account owner as described
-        in this policy.
+        We do not use Google or Meta advertising data for behavioral advertising, credit decisions,
+        or model training. We do not independently determine that a consumer should receive an
+        outbound sales call or text.
       </p>
 
-      <h2>4. Google API Services &mdash; Limited Use disclosure</h2>
+      <h2 id="google">4. Google API Services</h2>
       <p>
-        {APP_NAME}&rsquo;s use and transfer to any other app of information received from Google APIs
-        will adhere to the{' '}
+        Inbound Select&rsquo;s use and transfer of information received from Google APIs will adhere
+        to the{' '}
         <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">
           Google API Services User Data Policy
-        </a>, including the Limited Use requirements. Specifically:
+        </a>, including the Limited Use requirements. We use Google user data only to provide or
+        improve user-facing features requested by the connecting user; do not use it for advertising;
+        do not transfer it except as necessary to provide those features, comply with law, protect
+        security, or complete a disclosed business transaction; and do not allow human access except
+        with affirmative permission, for security, to comply with law, or where the information is
+        aggregated and anonymized.
       </p>
-      <ul>
-        <li>We only use Google user data to provide and improve the user-facing advertising analytics features described in this policy.</li>
-        <li>We do not transfer Google user data to third parties except as necessary to provide these features, to comply with applicable law, or as part of a merger or acquisition with notice to users.</li>
-        <li>We do not use Google user data for serving advertisements.</li>
-        <li>We do not allow humans to read Google user data unless we have your affirmative agreement, it is necessary for security purposes, it is required to comply with applicable law, or the data has been aggregated and anonymized.</li>
-      </ul>
 
       <h2>5. Meta Platform Data</h2>
       <p>
-        Data received through the Meta Marketing API is used solely to display advertising performance
-        analytics to the agency that connected the ad account. We handle Meta Platform Data in
-        accordance with the Meta Platform Terms and Developer Policies. We retain cached Meta campaign
-        data only while the integration remains connected, and purge it as described in Section 8 and
-        in our{' '}
-        <button className="legal__link" onClick={() => onNavigate('data-deletion')}>
-          Data Deletion Instructions
-        </button>.
-      </p>
-      <p>
-        We honor platform-initiated deletion requests, including Meta&rsquo;s data deletion callback:
-        if you remove {APP_NAME} from your Meta settings, Meta notifies us automatically and we delete
-        the associated stored credentials and cached campaign data without any further action required
-        from you.
+        Data received through the Meta Marketing API is used to provide advertising-performance
+        analytics to the connecting Agency. We process Meta Platform Data according to applicable
+        Meta terms and developer policies. Removing the integration stops future syncs and initiates
+        deletion of stored credentials and cached campaign data as described in the{' '}
+        <button className="legal__link" onClick={() => onNavigate('data-deletion')}>Data Deletion Instructions</button>.
       </p>
 
-      <h2>6. How we share information</h2>
-      <p>We share information only in the following circumstances:</p>
+      <h2>6. How we disclose information</h2>
+
+      <h3>6.1 Within an Agency organization</h3>
+      <p>
+        Agency administrators and authorized users may access information based on the Platform&rsquo;s
+        hierarchy and permission settings. This may include call logs, recordings, performance
+        metrics, account information, and billing data for users within the same organization.
+      </p>
+
+      <h3>6.2 Internal Voicemail Leads access</h3>
+      <p>
+        Where an Agency enables Voicemail Leads, information associated with an unanswered inbound
+        call on which the caller left a recorded voice message of at least five seconds may be made
+        available only to eligible Agents registered within that same Agency
+        organization. The originating Agency determines whether to list the information, which of its
+        Agents may access it, the information included, and any associated Wallet price or charge.
+        Inbound Select provides the technical and transaction infrastructure and may receive a
+        platform or transaction fee. Inbound Select does not use Voicemail Leads to transfer
+        caller information from one Agency organization to another.
+      </p>
+      <p>
+        Access to a Voicemail Lead Listing does not guarantee or independently create permission
+        for an Agent to contact the consumer. The originating Agency and purchasing Agent must
+        independently verify a lawful basis before initiating calls, texts, prerecorded
+        communications, or other follow-up.
+      </p>
+
+      <h3>6.3 Service providers</h3>
+      <p>
+        We may disclose information to vendors that help operate the Platform, such as telephony,
+        payment, hosting, database, security, analytics, email, support, and integration providers.
+        These providers may process information only as necessary to perform services for us, subject
+        to their agreements and applicable law.
+      </p>
+
+      <h3>6.4 Legal and safety reasons</h3>
+      <p>
+        We may disclose information when required by law, subpoena, court order, or regulatory
+        request, or when reasonably necessary to protect rights, safety, property, consumers, the
+        Platform, or the public.
+      </p>
+
+      <h3>6.5 Business transactions</h3>
+      <p>
+        Information may be transferred in connection with a merger, financing, acquisition,
+        reorganization, bankruptcy, or sale of assets, subject to appropriate notice and legal
+        requirements.
+      </p>
+
+      <h2>7. Internal Voicemail Leads characterization</h2>
+      <p>
+        Voicemail Leads is an internal feature of the originating Agency organization. Inbound
+        Select does not independently originate consumer inquiries and does not distribute Voicemail
+        Lead Listings to unrelated Agencies or their Agents. The originating Agency remains
+        responsible for the collection, internal availability, permitted use, and follow-up
+        associated with its records.
+      </p>
+      <p>
+        Inbound Select evaluates its obligations based on the actual Platform configuration,
+        applicable thresholds, jurisdictions, and data flows. Agencies remain responsible for their
+        own disclosures, registrations, and compliance duties arising from their collection, listing,
+        purchase, or use of consumer information.
+      </p>
+
+      <h2>8. Call recording and consent</h2>
+      <p>
+        Inbound and outbound calls may be subject to federal and state recording or interception
+        laws. Some jurisdictions may require consent from all participants. Agencies are responsible
+        for determining which laws apply, playing or delivering required disclosures before recording
+        begins, obtaining required consent, preserving evidence of compliance, and disabling
+        recording where necessary. Inbound Select does not warrant that any default announcement or
+        configuration satisfies every jurisdiction.
+      </p>
+
+      <h2>9. Cookies and similar technologies</h2>
+      <p>
+        We may use cookies, local storage, and similar technologies for authentication, security,
+        preferences, analytics, and Platform operation. Our public website may also use analytics or
+        advertising technologies. Where required, we will provide appropriate notice or consent
+        controls. Browser settings may allow you to block certain cookies, but doing so may affect
+        Platform functionality.
+      </p>
+
+      <h2>10. Data security</h2>
+      <p>
+        We maintain administrative, technical, and organizational safeguards designed to protect
+        information based on its nature and associated risks. Safeguards may include encryption in
+        transit, access controls, credential protection, tenant separation, monitoring, and logging.
+        No system is completely secure, and users are responsible for protecting credentials and
+        promptly reporting suspected misuse.
+      </p>
+
+      <h2>11. Data retention</h2>
       <ul>
-        <li>
-          <strong>Within your organization.</strong> Consistent with the Platform&rsquo;s hierarchy
-          model, agencies and authorized upline users see call logs, performance data, and reporting
-          for agents within their own organization. Financial data routes only between an agent and
-          the agency at the root of their organization.
-        </li>
-        <li>
-          <strong>Service providers.</strong> We use subprocessors to operate the Platform, including
-          Twilio (telephony), Stripe (payments), and Supabase (database hosting on PostgreSQL
-          infrastructure). Each provider is bound by contractual obligations limiting use of the data
-          to service delivery.
-        </li>
-        <li>
-          <strong>Legal requirements.</strong> We disclose information where required by law, subpoena,
-          or court order, or where necessary to protect the rights, safety, or property of {APP_NAME},
-          our users, or the public.
-        </li>
-        <li>
-          <strong>Business transfers.</strong> If {APP_NAME} is involved in a merger, acquisition, or
-          sale of assets, information may be transferred as part of that transaction with notice to
-          affected users.
-        </li>
+        <li>Account and profile information: for the life of the account and generally up to 90 days afterward, unless a longer period is required for legal, security, dispute, or operational reasons.</li>
+        <li>Financial, invoice, tax, Wallet, and transaction records: generally seven years or as otherwise required by law.</li>
+        <li>Call metadata, recordings, transcripts, and notes: according to Agency configuration, contractual terms, active disputes, and legal requirements.</li>
+        <li>Security and administrative logs: generally up to 24 months, subject to operational and legal needs.</li>
+        <li>Support records: generally up to three years after resolution.</li>
+        <li>Google and Meta credentials: deleted promptly after disconnection or revocation; cached campaign data is deleted from production systems within 30 days.</li>
+        <li>Backups: deleted information may remain in encrypted backups for up to 35 days before normal cycling removes it.</li>
       </ul>
-
-      <h2>7. Data security</h2>
       <p>
-        We use industry-standard safeguards including encryption in transit (TLS), encrypted storage
-        of credentials and OAuth tokens, role-based access controls, tenant isolation at the database
-        level, and logging of administrative access. No system is perfectly secure; you are responsible
-        for maintaining the confidentiality of your login credentials.
+        Third-party providers may retain certain records according to their own legal, security,
+        fraud-prevention, telecommunications, and backup requirements.
       </p>
 
-      <h2>8. Data retention</h2>
-      <ul>
-        <li>Account data is retained for the life of your account and for up to seven (7) years afterward where required for financial, tax, and legal recordkeeping.</li>
-        <li>Call records and recordings are retained according to the agency&rsquo;s configuration and applicable legal requirements.</li>
-        <li>Wallet and transaction ledgers are retained as required by financial recordkeeping laws.</li>
-        <li>
-          Cached advertising data (Google and Meta) is retained while the integration is connected.
-          When you disconnect an ad account or revoke OAuth access, the stored credential (OAuth
-          refresh token or access token) is deleted immediately and all scheduled syncs for that
-          source stop at once. Cached campaign data associated with that account is deleted from our
-          production systems within 30 days.
-        </li>
-      </ul>
-
-      <h2>9. Your rights and choices</h2>
+      <h2>12. Privacy rights and choices</h2>
       <p>
-        Depending on your location, you may have the right to access, correct, delete, or export your
-        personal information, and to object to or restrict certain processing.
+        Depending on applicable law and your relationship with the Platform, you may have rights to
+        access, correct, delete, restrict, object to, or obtain a copy of personal information. You
+        may submit a request to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We may need
+        to verify your identity and coordinate with the Agency that controls the relevant account or
+        caller relationship.
       </p>
-      <ul>
-        <li>
-          All users may request access, correction, or deletion by emailing{' '}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-        </li>
-        <li>
-          <strong>Disconnecting integrations.</strong> You may revoke our access to your Google or Meta
-          ad accounts at any time, either inside the Platform or directly through{' '}
-          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
-            Google Account permissions
-          </a>{' '}
-          or Meta Business Integrations settings. See our{' '}
-          <button className="legal__link" onClick={() => onNavigate('data-deletion')}>
-            Data Deletion Instructions
-          </button>{' '}
-          for step-by-step directions.
-        </li>
-        <li>
-          California residents have rights under the CCPA/CPRA, including the right to know, delete,
-          and correct. We do not sell or share personal information as those terms are defined under
-          California law.
-        </li>
-        <li>Users in India have rights under the Digital Personal Data Protection Act, 2023, including access, correction, and erasure.</li>
-        <li>EEA/UK users, where applicable, have rights under the GDPR, including the rights described above and the right to lodge a complaint with a supervisory authority.</li>
-      </ul>
-      <p>We respond to verified requests within the timelines required by applicable law.</p>
-
-      <h2>10. Children</h2>
       <p>
-        The Platform is a business tool for licensed insurance professionals. It is not directed to
-        anyone under 18, and we do not knowingly collect information from anyone under 18.
+        Where applicable law grants specific rights, including rights under state privacy laws or
+        international privacy laws, we will honor those rights as required. We may deny or limit a
+        request where an exception applies, including legal retention, fraud prevention, security,
+        billing, active disputes, or another person&rsquo;s rights.
+      </p>
+      <p>
+        Consumers may also submit opt-out, Do-Not-Call, consent-revocation, or suppression requests
+        directly to the Agency or Agent that contacted them. Those requests may need to be
+        communicated among authorized Agents within the same Agency organization that previously
+        accessed the record.
       </p>
 
-      <h2>11. International transfers</h2>
+      <h2>13. Children</h2>
       <p>
-        Our services are hosted in the United States. If you access the Platform from outside that
-        region, your information will be transferred to and processed there.
+        The Platform is intended for businesses and licensed insurance professionals and is not
+        directed to children under 18. We do not knowingly collect personal information directly from
+        children under 18 through account registration.
       </p>
 
-      <h2>12. Changes to this policy</h2>
+      <h2>14. International processing</h2>
       <p>
-        We will post any changes to this policy on this page and update the &ldquo;Last updated&rdquo;
-        date. Material changes will be communicated by email or in-app notice before they take effect.
+        The Platform is primarily hosted and operated in the United States. If information is accessed
+        or submitted from another country, it may be transferred to and processed in the United States
+        and other locations where our providers operate.
       </p>
 
-      <h2>13. Contact us</h2>
+      <h2>15. Changes to this policy</h2>
+      <p>
+        We may update this Privacy Policy. We will post the revised version and update the Last
+        Updated date. Material changes may be communicated by email, in-app notice, or another
+        reasonable method.
+      </p>
+
+      <h2>16. Contact</h2>
       <p>
         {LEGAL_ENTITY}<br />
-        {ADDRESS}<br />
-        Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        East Lansing, Michigan, United States<br />
+        Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />
+        Phone: <a href={`tel:+1${PHONE.replace(/\D/g, '')}`}>{PHONE}</a>
       </p>
     </>
   );

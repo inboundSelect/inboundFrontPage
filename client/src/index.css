@@ -1792,9 +1792,14 @@ ul, ol { list-style: none; }
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Two cards: the Agency plan, and the same plan carrying the agency's own brand. Centred
+     and width-capped so the pair reads as a pair rather than two cards stretched across a
+     track built for three. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap);
   align-items: start;
+  max-width: 840px;
+  margin-inline: auto;
 }
 @media (max-width: 1000px) { .plans { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; } }
 

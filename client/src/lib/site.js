@@ -1,9 +1,14 @@
 /* Single source of truth for anything that appears in more than one place:
  * navigation, company details, and — most importantly — prices.
  *
- * PRICES: taken from BILLING_QA.md (30 July 2026), which is the billing
- * system's own reference. If a price changes there, change it here and
- * nowhere else — no component may hardcode a dollar amount.
+ * PRICES: taken from the billing catalog itself (`subscription_plans`), which
+ * is what the product actually charges. The launch price card is migration
+ * 175 (`database/migrations/175_launch_price_card.sql`) and the per-call toll
+ * is migration 182 (`182_call_toll_model.sql`, applied 2026-09-05). If a price
+ * changes there, change it here and nowhere else — no component may hardcode a
+ * dollar amount.
+ *
+ * Last reconciled against the catalog: 11 September 2026.
  */
 
 export const COMPANY = {
@@ -21,7 +26,7 @@ export const ROUTES = {
   home: '/',
   agencies: '/for-agencies',
   agents: '/for-agents',
-  marketplace: '/marketplace',
+  leads: '/voicemail-leads',
   pricing: '/pricing',
   trust: '/trust',
   contact: '/contact',
@@ -32,20 +37,21 @@ export const ROUTES = {
 
 /* Extra inbound URLs that should resolve to a page (legal docs are linked
  * directly from Google's and Meta's review screens, so their older paths
- * must keep working). */
+ * must keep working). `/marketplace` is here for the same reason: it was the
+ * exchange's public address until the product renamed it to Voicemail Leads
+ * in September 2026, and anything already pointing at it must not break. */
 export const ROUTE_ALIASES = {
   '/privacy': 'privacy',
   '/terms': 'terms',
   '/data-deletion-instructions': 'data-deletion',
   '/security': 'trust',
+  '/marketplace': 'leads',
 };
 
 export const NAV_LINKS = [
   { page: 'agencies', label: 'For Agencies' },
   { page: 'agents', label: 'For Agents' },
-  /* "Marketplace" not "Lead Marketplace" — six links plus two buttons only fit
-     across the bar at this length. The page itself still carries the full name. */
-  { page: 'marketplace', label: 'Marketplace' },
+  { page: 'leads', label: 'Voicemail Leads' },
   { page: 'pricing', label: 'Pricing' },
   { page: 'trust', label: 'Trust & Safety' },
   { page: 'contact', label: 'Contact' },
@@ -59,11 +65,14 @@ export const NAV_LINKS = [
  * to in production. Override with VITE_APP_URL when pointing at a preview
  * deployment or a local dashboard.
  *
- * `/register` opens on a plan picker that decides for itself whether someone
- * is signing up as an agent or an agency, so it deliberately takes no role or
- * plan parameter. The only query it reads is `?ref=` for agency invite links,
- * which is not something this site hands out. Anyone who already has an
- * account can reach the login screen from the link on that page. */
+ * `/register` is the AGENCY application. It stopped being a plan picker in
+ * September 2026 — the platform sells one plan, so the first step states it
+ * and offers the one real choice (your own branding, yes or no). An agent
+ * cannot start an account here: agents are registered through an agency's
+ * invite link, which carries `?ref=` and skips that step. This site never
+ * issues those links, and appends no role or plan parameter of its own,
+ * because the flow reads none. Anyone who already has an account reaches the
+ * login screen from the link on that page. */
 const APP_ORIGIN = (import.meta.env.VITE_APP_URL || 'https://app.inboundselect.com')
   .replace(/\/+$/, '');
 
@@ -72,89 +81,97 @@ export const APP_LINKS = {
   login: `${APP_ORIGIN}/login`,
 };
 
-/* ── Pricing ───────────────────────────────────────────────────────────── */
+/* ── Pricing ───────────────────────────────────────────────────────────────
+ * Two choices, one difference — the same card the product's own signup screen
+ * draws from the catalog. There is no second tier: Enterprise was withdrawn
+ * from sale (migration 175 sets `purchasable = FALSE`) and nothing on this
+ * site may advertise it. Everything is monthly; annual was withdrawn in
+ * migration 179 and no part of the system can start an annual subscription. */
+
+/* What an agency pays for headcount. `included` is where charging starts and
+ * `cap` is where it stops — above the cap agents are free, so `ceiling` is the
+ * most anyone can ever pay for agents (40 chargeable agents at the per-agent
+ * price). All four are catalog facts: included_seats, billable_seat_cap and
+ * per_seat_cents on the Agency plan row. Declared before PLANS because the
+ * plan card reads it — the agent band is quoted in four places and must not be
+ * able to disagree with itself. */
+export const AGENT_BAND = {
+  included: 10,
+  cap: 50,
+  price: '$15',
+  ceiling: '$600',
+};
 
 export const PLANS = [
   {
-    key: 'individual',
-    name: 'Individual',
-    pitch: 'One licensed agent working on their own, with no team above them.',
-    monthly: '$149',
-    annual: '$1,490',
-    includes: [
-      { strong: 'Just you.', text: 'No team members to add or manage.' },
-      { strong: '50 connected calls', text: 'included every month.' },
-      { strong: 'Everything in the platform', text: '— calls, reporting, recordings and the Lead Marketplace.' },
-      { strong: 'Phone service handled for you', text: 'for $49 a month, if you want it.' },
-    ],
-    cta: 'Talk to Our Team',
-  },
-  {
     key: 'agency',
     name: 'Agency',
-    pitch: 'For owners running a team who want full control of what agents pay.',
-    monthly: '$599',
-    annual: '$5,990',
+    pitch: 'Everything the platform does, for an agency running its own calls.',
+    monthly: '$499',
     featured: true,
     badge: 'Most agencies start here',
     includes: [
-      { strong: '5 agents included', text: '— $25 more per agent, per month.' },
-      { strong: '250 connected calls', text: 'included every month.' },
-      { strong: 'You set what your agents pay', text: 'for their subscription and for each call.' },
-      { strong: 'Sell the calls your team cannot take', text: 'in the Lead Marketplace, at your price.' },
+      {
+        strong: `${AGENT_BAND.included} agents included`,
+        text: `— ${AGENT_BAND.price} more per agent after that, and nothing at all past ${AGENT_BAND.cap}.`,
+      },
+      { strong: 'You set what your agents pay', text: 'for their monthly amount and for each call. It goes to you.' },
+      { strong: 'Sell the voicemails nobody got back to', text: 'as Voicemail Leads, at your price.' },
+      { strong: 'Every call recorded and itemised', text: '— what it was, who took it, and what it cost.' },
     ],
     cta: 'Book a Demo',
   },
   {
-    key: 'enterprise',
-    name: 'Enterprise',
-    pitch: 'For larger operations that need room to grow and their own branding.',
-    monthly: '$1,999',
-    annual: '$19,990',
+    key: 'agency_white_label',
+    name: 'Agency + your own brand',
+    pitch: 'The same platform, carrying your name instead of ours.',
+    monthly: '$699',
+    /* No badge. `.plan__badge` is the featured card's blue flag, and a second
+       one competes with it rather than adding anything — the price and the
+       name already say what this card is. */
     includes: [
-      { strong: '60 agents included', text: '— $20 more per agent, per month.' },
-      { strong: '1,000 connected calls', text: 'included every month.' },
-      { strong: 'Your own branding included', text: '— your name and your colours, on your own web address.' },
+      { strong: 'Everything in the Agency plan', text: '— nothing is held back or cut down.' },
+      { strong: 'Your name, your colours, your own web address', text: ', so agents only ever see your brand.' },
+      { strong: 'Live within 24 hours', text: 'of your completed setup form coming back to us.' },
       { strong: 'A named contact on our side', text: 'for setup and anything that comes up after.' },
     ],
     cta: 'Talk to Our Team',
   },
 ];
 
-/* Annual is twelve months for the price of ten, everywhere. */
-export const ANNUAL_SAVING = 'Save 2 months';
-
-/* How a Lead Marketplace sale is split. Quoted on several pages, so it is
+/* How a Voicemail Leads sale is split. Quoted on several pages, so it is
  * defined once here. (Declared before ADD_ONS because ADD_ONS reads it.) */
-export const MARKETPLACE_SPLIT = { agency: '75%', platform: '25%' };
+export const LEADS_SPLIT = { agency: '75%', platform: '25%' };
+
+/* The per-call fee, and the one duration rule that decides whether a call is
+ * counted at all. There is no monthly block of included calls — that model was
+ * retired with migration 182. */
+export const CALL_FEE = '$2.50';
+export const BILLABLE_SECONDS = 15;
+
+/* Connected calls are not charged one at a time. They gather and settle when
+ * they reach this amount, or on a Monday, whichever comes first. */
+export const CALL_FEE_TRIGGER = '$100';
 
 export const ADD_ONS = [
   {
+    name: 'Connected calls',
+    price: `${CALL_FEE} each`,
+    note: `Every call that stays connected for at least ${BILLABLE_SECONDS} seconds. Anything shorter is never counted and never charged. There is no monthly block of free calls — each connected call is ${CALL_FEE}, and they are collected up and charged when they reach ${CALL_FEE_TRIGGER}, or on a Monday, whichever comes first.`,
+  },
+  {
     name: 'Extra agents',
-    price: '$25 each / month',
-    note: 'On the Agency plan, after the 5 that are included. $20 each on Enterprise. Pay yearly and an agent costs 10 months instead of 12.',
+    price: `${AGENT_BAND.price} each / month`,
+    note: `After the ${AGENT_BAND.included} that are included. Agents ${AGENT_BAND.included + 1} to ${AGENT_BAND.cap} are ${AGENT_BAND.price} a month each, and from the ${AGENT_BAND.cap + 1}st they cost nothing — so what you pay for agents stops going up at ${AGENT_BAND.ceiling} a month however large you get.`,
   },
   {
     name: 'Your own branding',
-    price: '$499 / month',
-    note: 'Your name, your colours and your own web address, so agents only ever see your brand. Already included on Enterprise.',
+    price: '$200 / month',
+    note: 'Added to the Agency plan, which is how the $699 price above is made up. Your name, your colours and your own web address. Already on the Agency plan? Add it whenever you like.',
   },
   {
-    name: 'Phone service handled for you',
-    price: '$149 / month',
-    note: 'We set up and look after your phone numbers. Call minutes are passed on at exactly what they cost us, with nothing added. $49 on Individual. Prefer your own provider? Then there is no fee at all.',
-  },
-  {
-    name: 'Calls above your monthly amount',
-    price: '$0.50 each',
-    note: 'Only calls that stay connected for at least 15 seconds are ever counted. Anything shorter is free.',
-  },
-  {
-    name: 'Lead Marketplace sales',
-    price: `We keep ${MARKETPLACE_SPLIT.platform}`,
-    note: `When one of your listed leads sells, your agency keeps ${MARKETPLACE_SPLIT.agency} of the sale price and we keep ${MARKETPLACE_SPLIT.platform}. Nothing is charged if nothing sells.`,
+    name: 'Voicemail Leads sales',
+    price: `We keep ${LEADS_SPLIT.platform}`,
+    note: `When one of your listed voicemails sells, your agency keeps ${LEADS_SPLIT.agency} of the sale price and we keep ${LEADS_SPLIT.platform}. Nothing is charged if nothing sells.`,
   },
 ];
-
-/* The one duration rule that shows up on several pages. */
-export const BILLABLE_SECONDS = 15;

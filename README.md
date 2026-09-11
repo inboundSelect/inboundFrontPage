@@ -61,14 +61,15 @@ Every page has a real URL, so any of them can be linked or shared.
 | `/` | Home | The problem, how it works, the two ways an agency earns, who it is for |
 | `/for-agencies` | For Agencies | What an owner controls, setup, advertising results, reporting |
 | `/for-agents` | For Agents | What a day looks like, what they get, how to start |
-| `/marketplace` | Lead Marketplace | How listing and buying works, plus a locked preview |
-| `/pricing` | Pricing | The three plans, add-ons, and where the money goes |
+| `/voicemail-leads` | Voicemail Leads | How listing and buying works, plus a locked preview |
+| `/pricing` | Pricing | The plan, the per-call rate, add-ons, and where the money goes |
 | `/trust` | Trust & Safety | How data is protected — and what we are *not* certified for |
 | `/contact` | Contact | A form that actually submits |
 | `/privacy-policy` `/terms-of-service` `/data-deletion` | Legal | Compliance documents |
 
 `/security`, `/privacy`, `/terms` and `/data-deletion-instructions` are kept as aliases
-because they have been linked externally.
+because they have been linked externally. So is `/marketplace`, which was the exchange's
+address before it was renamed Voicemail Leads in September 2026.
 
 > **Adding a page?** Add it to `ROUTES` in `client/src/lib/site.js` **and** to the route
 > list in `vercel.json`, otherwise it 404s when someone refreshes on it.

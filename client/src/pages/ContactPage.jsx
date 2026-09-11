@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: 'Can we see it working before we commit to anything?',
-    a: 'That is what the call is for. We walk through the actual product rather than slides, and you can build your whole setup before paying us anything.',
+    a: 'That is what the call is for. We walk through the actual product rather than slides. If you then apply, we take a card and do not charge it — it is only charged the day we approve your agency.',
   },
 ];
 

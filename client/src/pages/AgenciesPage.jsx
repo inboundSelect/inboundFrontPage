@@ -1,6 +1,7 @@
 import Lede from '../components/Lede';
 import Faq from '../components/Faq';
 import CtaBand from '../components/CtaBand';
+import { AGENT_BAND } from '../lib/site';
 import {
   IconArrowRight, IconCheck, IconSliders, IconUsers, IconTag, IconChart,
   IconShield, IconList, IconMegaphone, IconPlay, IconDownload, IconCard,
@@ -25,8 +26,8 @@ const CONTROLS = [
   },
   {
     Icon: IconTag,
-    title: 'What your leads sell for',
-    text: 'Put a price on the calls nobody worked and let other agents buy them. Newer leads and ones with a message can be priced higher.',
+    title: 'What your voicemail leads sell for',
+    text: 'Put a price on the messages nobody got back to and let your own agents buy them. You set a price per product for each age bracket, and a lead moves onto the next one by itself as it ages.',
   },
   {
     Icon: IconChart,
@@ -46,8 +47,8 @@ const SETUP = [
     text: 'Your name, your details, and the products you sell. This is what your agents see when they join you.',
   },
   {
-    title: 'Add your numbers',
-    text: 'Bring your own phone provider, or let us set the numbers up and look after them for you. Either way your adverts stay as they are.',
+    title: 'Connect your numbers',
+    text: 'Your phone account stays yours and the numbers stay in your name — we just point them at us. Your adverts stay exactly as they are.',
   },
   {
     title: 'Bring your agents in',
@@ -59,17 +60,21 @@ const SETUP = [
   },
 ];
 
-const SOURCES = [
-  { label: 'Facebook', width: '88%' },
-  { label: 'Google', width: '64%' },
-  { label: 'Referrals', width: '45%' },
-  { label: 'Bought leads', width: '30%' },
+/* The bars carry no numbers and the caption says the layout is an
+ * illustration. Only campaigns from a connected Meta account appear on this
+ * screen in the product — there is no Google advertising connection, so none
+ * is drawn here. */
+const CAMPAIGNS = [
+  { label: 'Final expense · Florida', width: '88%' },
+  { label: 'Medicare · Texas', width: '64%' },
+  { label: 'Final expense · Georgia', width: '45%' },
+  { label: 'Life · Arizona', width: '30%' },
 ];
 
 const FAQS = [
   {
     q: 'Do we have to move away from the phone provider we use now?',
-    a: 'No. Keep your own provider and there is no extra fee for it. If you would rather not manage numbers at all, we will set them up and look after them for a flat monthly amount, and pass on call minutes at exactly what they cost us.',
+    a: 'No, and there is no version of this where you would. Your phone account stays in your name and your phone company bills you directly — we are never in the middle of it, and we charge nothing for the numbers.',
   },
   {
     q: 'How do we get paid by our agents?',
@@ -85,11 +90,15 @@ const FAQS = [
   },
   {
     q: 'Can we use our own name and branding?',
-    a: 'Yes. Your name, your colours and your own web address, so your agents only ever see your brand. It is an add-on on the Agency plan and already included on Enterprise.',
+    a: 'Yes. Your name, your colours and your own web address, so your agents only ever see your brand. It is the second price on the pricing page, and you can add it later without starting again. Once your setup form comes back to us it is live within a day.',
   },
   {
-    q: 'Can we see which adverts are actually producing conversations?',
-    a: 'Yes. Connect your advertising accounts and each call is matched back to the campaign that caused it, so you are looking at what it cost to get a real conversation rather than a form fill.',
+    q: 'Can we see what our advertising is producing?',
+    a: 'You can put your Meta ad spend and your call results on the same screen, so what you spent this week sits beside the calls and conversations that week produced. What we will not claim is that we can point at one call and name the advert that caused it — a phone call does not arrive carrying that, and we would rather say so than let you think a number means more than it does.',
+  },
+  {
+    q: 'When are we first charged?',
+    a: 'We take a card when you apply and do not charge it. It is charged once, the day we approve your agency. If we do not approve you, the card is removed and nothing is taken.',
   },
 ];
 
@@ -145,7 +154,7 @@ function AgenciesPage({ onNavigate, onOpenModal }) {
           <Lede
             eyebrow="Getting started"
             title="Set it up once, in about a morning"
-            text="You can build the whole thing before you pay us anything. Calls start moving once you are ready."
+            text="You apply, we look at it, and we either take you on or we do not. Your card is charged the day we approve you and not before — then the setup below is a morning's work."
           />
           <div className="steps steps--row mt-xl">
             {SETUP.map((s, i) => (
@@ -165,19 +174,20 @@ function AgenciesPage({ onNavigate, onOpenModal }) {
           <div className="reveal">
             <p className="eyebrow">Your advertising</p>
             <h2 className="lede__title">
-              Find out which adverts produce conversations, not just form fills
+              What you spent, and what actually got answered, on one screen
             </h2>
             <p className="lede__text">
-              A cheap lead that never speaks to anybody is not cheap. Connect your
-              advertising accounts and every call is matched back to the campaign
-              behind it, so you can see what a real conversation actually costs you.
+              A cheap lead that never speaks to anybody is not cheap. Connect your Meta
+              account and what you spend comes in every night and sits beside the calls
+              that arrived and the conversations they turned into — the two halves of the
+              question, in one place, instead of two tabs and a spreadsheet.
             </p>
 
             <div className="checks mt-lg">
               {[
-                ['Connect your ad accounts', 'Facebook and Google spend sits next to your call results, in one place.'],
-                ['Cost per conversation', 'Not cost per lead — what it took to get someone actually talking to an agent.'],
-                ['Spot the waste early', 'The weak campaigns stand out before the month is over, not after.'],
+                ['Connect your Meta account', 'Facebook and Instagram spend arrives nightly and sits with your call results.'],
+                ['Conversations, not form fills', 'Calls that were answered and how long they ran, against the money that week.'],
+                ['Told plainly what it can do', 'We line the two up for you. We do not claim to name the advert behind any one call, because a phone call does not arrive carrying that.'],
               ].map(([k, v]) => (
                 <p key={k} className="checks__item">
                   <span className="checks__mark"><IconCheck size={13} /></span>
@@ -197,11 +207,11 @@ function AgenciesPage({ onNavigate, onOpenModal }) {
           <div className="split__media reveal d2">
             <div className="panel">
               <div className="panel__head">
-                <span className="panel__title"><IconMegaphone size={16} />Where your calls came from</span>
+                <span className="panel__title"><IconMegaphone size={16} />Calls by number</span>
                 <span className="pill pill--blue">Last 30 days</span>
               </div>
               <div className="panel__rows">
-                {SOURCES.map((s) => (
+                {CAMPAIGNS.map((s) => (
                   <div key={s.label} className="panel__row">
                     <span className="panel__row-label">{s.label}</span>
                     <span className="panel__track">
@@ -212,8 +222,8 @@ function AgenciesPage({ onNavigate, onOpenModal }) {
               </div>
               <p className="panel__note">
                 <IconTarget size={14} />
-                An illustration of the layout. Your own figures appear here once your
-                accounts are connected.
+                An illustration of the layout, with no figures in it. Your own numbers and
+                products appear here once your calls are running.
               </p>
             </div>
           </div>
@@ -251,13 +261,13 @@ function AgenciesPage({ onNavigate, onOpenModal }) {
           <div className="statement reveal">
             <span className="card__icon" style={{ marginInline: 'auto' }}><IconBuilding size={20} /></span>
             <p className="statement__text">
-              A plan for a team of five, a plan for sixty, and one for working on your own.
-              <b> All of them include the whole platform.</b>
+              One plan, whether you are five agents or five hundred.
+              <b> The only thing to decide is whose name is on it.</b>
             </p>
             <p className="statement__sub">
-              No cut-down versions and nothing held back for a higher tier. What changes
-              between plans is how many agents you can carry and how many calls are
-              included each month.
+              No cut-down versions and no higher tier holding anything back. {AGENT_BAND.included}{' '}
+              agents are included, the ones after that are charged until you reach{' '}
+              {AGENT_BAND.cap}, and past {AGENT_BAND.cap} they cost nothing at all.
             </p>
             <div className="btn-row btn-row--center mt-lg">
               <button className="btn btn--primary" onClick={() => onNavigate('pricing')}>

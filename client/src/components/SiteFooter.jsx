@@ -7,7 +7,7 @@ const COLUMNS = [
     links: [
       { label: 'For Agencies', page: 'agencies' },
       { label: 'For Agents', page: 'agents' },
-      { label: 'Lead Marketplace', page: 'marketplace' },
+      { label: 'Voicemail Leads', page: 'leads' },
       { label: 'Pricing', page: 'pricing' },
     ],
   },

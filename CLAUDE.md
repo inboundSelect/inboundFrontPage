@@ -22,6 +22,7 @@ Banned from anything a visitor reads:
 | CRM, metadata, eligibility criteria | (say the actual thing in plain words) |
 | tenant, subprocessor, telephony | agency, the companies we use, phone service |
 | seat | agent |
+| Lead Marketplace, the marketplace | Voicemail Leads (see the rename below) |
 
 There is a check for this — run it before you ship copy:
 
@@ -33,28 +34,60 @@ Only `ROUTES` / `ROUTE_ALIASES` (URL identifiers in code) and the legal document
 
 ---
 
-## Two hard content rules
+## Three hard content rules
 
 1. **No invented figures.** Never put a revenue number, call count, percentage lift or
    customer statistic on the site — we have not earned any of them. Illustrations may
    show the *shape* of a screen (a bar with no value, a listing with no price) and must
-   say so in a caption. Real, published rates (the plan prices, the 25% marketplace
+   say so in a caption. Real, published rates (the plan prices, the 25% Voicemail Leads
    share, the 15-second rule) are fine because they are things we actually charge.
 
 2. **No unearned trust badges.** We are not SOC 2 / ISO 27001 / HIPAA / PCI certified.
    `/trust` says so in as many words. Never add a certification logo, and never soften
    that paragraph.
 
+3. **Never claim per-call advertising attribution.** A phone call does not arrive
+   carrying the advert that produced it: the call path records no campaign id, so
+   nothing in the product can point at one call and name the campaign behind it. Ad
+   spend and call results *sitting on one screen* is true and is what `/for-agencies`
+   says. "Every call is matched back to the campaign" is not, and was on this site for
+   months. There is also **no Google advertising connection** — only Meta — so no page
+   and no illustration may show one.
+
 ---
 
 ## Prices live in exactly one file
 
-`client/src/lib/site.js` holds every amount, and it takes them from **`BILLING_QA.md`**
-at the repo root — the billing system's own reference. **No component may contain a
-dollar amount.** If a price changes, change `BILLING_QA.md` and `site.js`, nothing else.
+`client/src/lib/site.js` holds every amount, and it takes them from the product's own
+**billing catalog** (`subscription_plans`), which is what customers are actually
+charged. The two migrations that set today's card are
+`backend/database/migrations/175_launch_price_card.sql` (plan, agents, White Label) and
+`182_call_toll_model.sql` (the per-call toll). **No component may contain a dollar
+amount** — interpolate `PLANS`, `ADD_ONS`, `AGENT_BAND`, `CALL_FEE` and friends instead.
+`AGENT_BAND` is spelled that way on purpose: the obvious name trips the banned-word
+check above.
 
-The site once advertised a price list the product had stopped charging ($499/mo, $30 a
-seat, $1 per connection). That is what this rule exists to prevent.
+The site has twice advertised a price list the product had stopped charging — most
+recently in September 2026, when it was still selling $599 plans, a 250-call monthly
+allowance, 50c overage calls, yearly billing and a $149 managed phone service, none of
+which existed any more. That is what this rule exists to prevent. **When a migration
+moves a price, this file moves with it.**
+
+What is true as of 11 September 2026, and the traps behind each:
+
+- **One plan.** Agency $499/mo, or $699/mo with your own branding (that second price is
+  the plan plus the $200 White Label add-on, which is how the product bills it).
+  Enterprise still exists in the catalog but is `purchasable = FALSE` — **withdrawn from
+  sale, and nothing here may advertise it.**
+- **Monthly only.** Annual was withdrawn (migration 179) and no door in the product can
+  start an annual subscription. Never put a yearly price or a billing-period switch back.
+- **No included calls.** There is no allowance. Every call that stays connected 15
+  seconds costs $2.50, settled at $100 or on a Monday.
+- **Agents: 10 included, then $15 each to 50, then free.** Not a flat per-agent rate.
+- **Bring-your-own phone service is the only mode** (migration 172 retired the managed
+  offer). We charge nothing for numbers and are never in the middle of that bill.
+- **The card is taken at signup and charged on approval** (migration 180). The site must
+  never say an agency can build everything before paying — that stopped being true.
 
 ---
 
@@ -106,10 +139,40 @@ is scoped under `.js-reveal`, so content stays visible with JavaScript off, and
 
 ---
 
+## Voicemail Leads — the rename, and what the exchange actually is
+
+The exchange was called the Lead Marketplace until September 2026. The product renamed it
+**Voicemail Leads** everywhere, down to the database (migration 185), and narrowed it at
+the same time. Four things about it are load-bearing on this site:
+
+- **Every listing is a voice message.** A missed call where nobody left one cannot be
+  listed — the rule is enforced in four separate places in the product, including a
+  database trigger. Never write copy offering "leads with or without a message", and
+  never draw a listing card without one.
+- **An agent can play the message before buying.** The phone number is the only thing
+  held back until purchase. This is the strongest true thing on that page; use it.
+- **It is internal to one agency.** An agency sells its own missed calls to its own
+  agents. Nothing crosses between agencies — the Terms say so in as many words, so the
+  marketing pages must not imply a platform-wide pool.
+- **Age decides the price.** The agency sets a price per product for each of three
+  brackets (0–7, 8–30, 30–90 days) and a listing moves onto the next bracket's price by
+  itself. At 90 days it comes off the board.
+
+The page lives at `/voicemail-leads`, its route key is `leads`, and **`/marketplace` is
+kept as an alias** in `ROUTE_ALIASES` and in `vercel.json` so older links survive.
+
+---
+
 ## Things that will break if you touch them
 
-- **Legal documents** (`components/legal/`) are compliance-reviewed. Restyle the wrapper,
-  never edit the words. `legalMeta.js` holds the entity name, address and dates.
+- **Legal documents** (`components/legal/`) are compliance-reviewed and are **copies of
+  the dashboard app's** (`frontend/src/components/Legal/`), which is where they are
+  reviewed and edited. Restyle the wrapper, never edit the words. When the dashboard's
+  change, re-port them rather than rewriting: the only differences that belong here are
+  the wrapper (no `LegalLayout`, no `react-router-dom`), `<Link>` becoming a
+  `legal__link` button that calls `onNavigate`, and `legal-caps` → `legal__caps`. A
+  word-level diff of the two files should show nothing else. `legalMeta.js` holds the
+  entity name, address and dates.
 - **Legal URLs** — `/privacy-policy`, `/terms-of-service`, `/data-deletion` are linked
   directly from Google's OAuth consent screen and Meta's app review. They must resolve on
   a cold request, which is why they are listed in `vercel.json`. **Add any new page to
@@ -148,11 +211,18 @@ This site is marketing only — signing up and signing in happen in the **dashbo
 (`frontend/` in the parent repo), deployed separately at `app.inboundselect.com`. Those
 links live in `APP_LINKS` in `lib/site.js`; override the origin with `VITE_APP_URL`.
 
-`/register` opens on a plan picker that decides for itself whether someone is registering
-as an agent or an agency, so **do not append a role or plan parameter** — it reads none.
-The only query it honours is `?ref=` for agency invite links, which this site never issues.
-Someone who already has an account gets to the login screen from the link on that page, so
-one Sign Up link serves both audiences.
+`/register` is the **agency application**, and only that. It stopped being a plan picker in
+September 2026 — there is one plan, so the first step states it and offers the one real
+choice (your own branding, yes or no). **An agent cannot start an account there:** agents
+are registered through an agency's invite link, which carries `?ref=` and skips that step,
+and this site never issues those links. Do not append a role or plan parameter — the flow
+reads none. Someone who already has an account reaches the login screen from the link on
+that page.
+
+⚠️ **Known, and a deliberate owner decision (Sept 2026):** the header Sign Up button and
+the `/for-agents` calls to action still point at `/register`, so an agent who clicks them
+lands in an agency application. Raised and kept as is. If you are asked to fix it, the fix
+is the CTA, not the link — there is no agent self-signup to point at.
 
 The header's Sign Up appears twice — a button on wide screens (`.site-header__signup`) and
 an item inside the collapsed menu (`.site-nav__signup`) — with exactly one shown at a time.

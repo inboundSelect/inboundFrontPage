@@ -7,6 +7,11 @@ import { IconPhoneIn, IconCheck } from '../lib/icons';
  * There is only an Answer action. An agent is never offered a "pass" on an
  * incoming call, so showing one would misrepresent how the product works.
  *
+ * The caller line names the NUMBER they rang, not a campaign. A call is not
+ * tagged with the advert that produced it anywhere in the product, so a card
+ * reading "from your Facebook campaign" would show something the real screen
+ * cannot. Numbers do belong to a product, which is why that much is safe.
+ *
  * Names are initials only, so no real person is implied. */
 
 const TEAM = [
@@ -41,7 +46,7 @@ function CallStage() {
                 <span className="callcard__who">
                   <span className="callcard__label">Caller on the line</span>
                   <span className="callcard__name">Final expense</span>
-                  <span className="callcard__meta">Florida · from your Facebook campaign</span>
+                  <span className="callcard__meta">Florida · rang your final expense number</span>
                 </span>
               </div>
               <div className="callcard__actions">
