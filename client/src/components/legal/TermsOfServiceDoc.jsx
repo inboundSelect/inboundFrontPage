@@ -27,9 +27,9 @@ function TermsOfServiceDoc({ onNavigate }) {
         activity, and compliance programs.
       </p>
       <p>
-        The Platform may include an internal Voicemail Leads feature through which an Agency may make
-        a Voicemail Lead Listing available only to eligible Agents registered within that same Agency
-        organization. Voicemail Lead Listings are not displayed, transferred, distributed, or sold to
+        The Platform may include an internal Callback Requests feature through which an Agency may make
+        a Callback Request Listing available only to eligible Agents registered within that same Agency
+        organization. Callback Request Listings are not displayed, transferred, distributed, or sold to
         Agents or users belonging to another Agency organization. Inbound Select provides the software
         and transaction infrastructure for the internal exchange but does not independently originate
         the underlying consumer inquiry.
@@ -40,7 +40,7 @@ function TermsOfServiceDoc({ onNavigate }) {
         <li><strong>&ldquo;Agency&rdquo;</strong> means an insurance agency, IMO, FMO, or other organization operating a tenant account on the Platform.</li>
         <li><strong>&ldquo;Agent&rdquo;</strong> means an individual user registered under an Agency who may receive calls, access records, or use Platform features.</li>
         <li><strong>&ldquo;Caller Data&rdquo;</strong> means information associated with an inbound consumer call, including phone number, timestamps, routing information, call outcome, state, product interest, recording, transcript, notes, or related metadata.</li>
-        <li><strong>&ldquo;Voicemail Lead Listing&rdquo;</strong> means a record of an inbound call placed to an Agency&rsquo;s own tracking number that was not answered by an Agent and on which the caller left a recorded voice message of at least five seconds, together with the Caller Data associated with that call, offered only to eligible Agents registered within the same Agency organization that supplied the record. A call on which no such recorded voice message was left is not a Voicemail Lead Listing and is not offered for purchase.</li>
+        <li><strong>&ldquo;Callback Request Listing&rdquo;</strong> means a record of an inbound call placed to an Agency&rsquo;s own tracking number that was not answered by an Agent and on which the caller left a recorded voice message of at least five seconds, together with the Caller Data associated with that call, offered only to eligible Agents registered within the same Agency organization that supplied the record. A call on which no such recorded voice message was left is not a Callback Request Listing and is not offered for purchase.</li>
         <li><strong>&ldquo;Wallet&rdquo;</strong> means a prepaid internal balance used for Agency-configured charges.</li>
         <li><strong>&ldquo;Acceptance Plan&rdquo;</strong> means a duration and price threshold configured by an Agency for Agent-level call charges.</li>
         <li><strong>&ldquo;Order Form&rdquo;</strong> means a checkout page, pricing schedule, proposal, subscription order, or written agreement accepted by the Customer that states commercial terms.</li>
@@ -68,7 +68,7 @@ function TermsOfServiceDoc({ onNavigate }) {
       <h3>4.1 Commercial Terms</h3>
       <p>
         Subscription fees, seat fees, setup fees, white-label fees, connection fees, billed-call fees,
-        Voicemail Lead fees, included features, usage rates, and billing frequency are stated in the
+        Callback Request fees, included features, usage rates, and billing frequency are stated in the
         applicable Order Form. If an Order Form conflicts with these Terms, the Order Form controls only
         as to the conflicting commercial term.
       </p>
@@ -76,7 +76,7 @@ function TermsOfServiceDoc({ onNavigate }) {
       <h3>4.2 Automatic Charges and Renewal</h3>
       <p>
         You authorize Inbound Select and its payment providers to charge your stored payment method for
-        recurring subscriptions, seat charges, usage fees, Voicemail Lead fees, taxes, and other
+        recurring subscriptions, seat charges, usage fees, Callback Request fees, taxes, and other
         amounts due. Monthly subscriptions renew automatically until canceled in accordance with the
         applicable Order Form or account settings.
       </p>
@@ -98,7 +98,7 @@ function TermsOfServiceDoc({ onNavigate }) {
 
       <h3>4.5 Refunds and Disputes</h3>
       <p>
-        Subscription fees, Wallet top-ups, setup fees, completed usage charges, and Voicemail Lead
+        Subscription fees, Wallet top-ups, setup fees, completed usage charges, and Callback Request
         purchases are non-refundable except as required by law or expressly stated in writing. Billing
         disputes must be submitted within 30 days after the charge. Failure to dispute within that period
         waives the dispute to the extent permitted by law.
@@ -138,7 +138,7 @@ function TermsOfServiceDoc({ onNavigate }) {
       <h3>6.1 Agency Responsibilities</h3>
       <p>
         Agencies are solely responsible for the legality of their advertising, consumer acquisition, lead
-        sources, call handling, follow-up communications, Voicemail Lead activity, and insurance sales
+        sources, call handling, follow-up communications, Callback Request activity, and insurance sales
         practices. This includes compliance with the Telephone Consumer Protection Act, Telemarketing
         Sales Rule, federal and state Do-Not-Call requirements, state telemarketing laws, insurance
         marketing rules, caller-ID requirements, abandoned-call restrictions, calling-time restrictions,
@@ -191,13 +191,13 @@ function TermsOfServiceDoc({ onNavigate }) {
         Agency&rsquo;s compliance program.
       </p>
 
-      <h2>7. Voicemail Leads</h2>
+      <h2>7. Callback Requests</h2>
 
-      <h3>7.1 Internal Nature of Voicemail Lead Listings</h3>
+      <h3>7.1 Internal Nature of Callback Request Listings</h3>
       <p>
-        A Voicemail Lead Listing is supplied, controlled, and offered by the originating Agency only
+        A Callback Request Listing is supplied, controlled, and offered by the originating Agency only
         to eligible Agents registered within that same Agency organization. Inbound Select does not
-        distribute a Voicemail Lead Listing to another Agency or to Agents outside the originating
+        distribute a Callback Request Listing to another Agency or to Agents outside the originating
         Agency organization. A purchase provides only the access and information expressly described in the
         listing. It does not independently create consumer consent, establish a legal right to contact the
         consumer, guarantee exclusivity, or guarantee that the consumer will answer, remain interested,
@@ -216,7 +216,7 @@ function TermsOfServiceDoc({ onNavigate }) {
         The originating Agency must accurately describe any available consent information, including the
         source, date, scope, authorized party or parties, permitted products, and permitted communication
         channels. The originating Agency must not represent that consent exists when it has not been
-        documented and must ensure that information made available through a Voicemail Lead
+        documented and must ensure that information made available through a Callback Request
         Listing may lawfully be shared with Agents operating under that Agency.
       </p>
 
@@ -243,9 +243,9 @@ function TermsOfServiceDoc({ onNavigate }) {
         compliance risk exists.
       </p>
 
-      <h3>7.5 Voicemail Lead Disputes</h3>
+      <h3>7.5 Callback Request Disputes</h3>
       <p>
-        Voicemail Lead purchases are final except where a listing materially misstates a promised
+        Callback Request purchases are final except where a listing materially misstates a promised
         attribute, such as state, product category, age band, exclusivity, availability of a promised
         record, or documented consent status. No refund is due merely because the consumer does not
         answer, is not interested, has already purchased elsewhere, does not qualify, withdraws consent, or
@@ -264,7 +264,7 @@ function TermsOfServiceDoc({ onNavigate }) {
         <li>Upload malware or use the Platform for emergency, public-safety, or life-safety communications.</li>
       </ul>
       <p>
-        We may investigate activity and immediately suspend routing, Voicemail Leads access, or accounts
+        We may investigate activity and immediately suspend routing, Callback Requests access, or accounts
         where we reasonably believe continued use creates legal exposure, consumer harm, fraud, security
         risk, network abuse, or risk to other users.
       </p>
@@ -327,7 +327,7 @@ function TermsOfServiceDoc({ onNavigate }) {
         INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. WE DO NOT
         WARRANT THAT THE PLATFORM WILL BE UNINTERRUPTED, ERROR-FREE, SECURE, OR COMPATIBLE WITH EVERY
         THIRD-PARTY SERVICE; THAT ANY CALL WILL CONNECT; THAT ANY RECORDING OR DISCLOSURE WILL SATISFY
-        APPLICABLE LAW; THAT ANY VOICEMAIL LEAD LISTING MAY LAWFULLY BE USED FOR FOLLOW-UP; OR THAT ANY
+        APPLICABLE LAW; THAT ANY CALLBACK REQUEST LISTING MAY LAWFULLY BE USED FOR FOLLOW-UP; OR THAT ANY
         CALL OR OPPORTUNITY WILL RESULT IN A SALE.
       </p>
 
@@ -336,7 +336,7 @@ function TermsOfServiceDoc({ onNavigate }) {
         TO THE MAXIMUM EXTENT PERMITTED BY LAW, INBOUND SELECT WILL NOT BE LIABLE FOR INDIRECT, INCIDENTAL,
         SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR LOST PROFITS, LOST REVENUE, LOST
         DATA, BUSINESS INTERRUPTION, LOSS OF GOODWILL, TELEMARKETING CLAIMS, RECORDING-CONSENT CLAIMS, OR
-        VOICEMAIL LEAD FOLLOW-UP CLAIMS, EVEN IF ADVISED OF THE POSSIBILITY.
+        CALLBACK REQUEST FOLLOW-UP CLAIMS, EVEN IF ADVISED OF THE POSSIBILITY.
       </p>
       <p className="legal__caps">
         INBOUND SELECT&rsquo;S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THE PLATFORM OR THESE
@@ -349,7 +349,7 @@ function TermsOfServiceDoc({ onNavigate }) {
         You will defend, indemnify, and hold harmless Inbound Select, its affiliates, and their personnel
         from third-party claims, demands, investigations, penalties, damages, settlements, and reasonable
         costs arising from or relating to: your advertising, lead sources, consumer outreach, follow-up
-        calls or texts, Voicemail Lead Listings or purchases, alleged TCPA or telemarketing violations,
+        calls or texts, Callback Request Listings or purchases, alleged TCPA or telemarketing violations,
         Do-Not-Call violations, recording without required disclosure or consent, privacy allegations
         resulting from your conduct or instructions, inaccurate consent representations, insurance licensing
         violations, misuse of Caller Data, breach of these Terms, or violation of law.

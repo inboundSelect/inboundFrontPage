@@ -47,12 +47,17 @@ function DataDeletionDoc({ onNavigate }) {
         according to Meta requirements.
       </p>
 
-      <h2>2. Disconnect a Google advertising account</h2>
+      <h2>2. Disconnect Google Calendar</h2>
+      <p>
+        Google Calendar is connected by an individual Agent, so it is disconnected from that
+        Agent&rsquo;s own account. Either option below fully ends {APP_NAME}&rsquo;s access.
+      </p>
       <p><strong>Option A &mdash; in {APP_NAME}</strong></p>
       <ol>
-        <li>Log in to the {APP_NAME} dashboard.</li>
-        <li>Open <em>Settings</em>, then <em>Integrations</em>.</li>
-        <li>Locate <strong>Google Ads</strong> and select <strong>Disconnect</strong>.</li>
+        <li>Log in to {APP_NAME} as the Agent whose calendar is connected.</li>
+        <li>Open <em>Profile</em>.</li>
+        <li>Find the <strong>Google Calendar</strong> card and select <strong>Disconnect</strong>.</li>
+        <li>Confirm by selecting <strong>Yes, disconnect</strong>.</li>
       </ol>
       <p><strong>Option B &mdash; through Google</strong></p>
       <ol>
@@ -66,9 +71,11 @@ function DataDeletionDoc({ onNavigate }) {
         <li>Choose <strong>Remove Access</strong>.</li>
       </ol>
       <p>
-        <strong>What happens:</strong> future Google syncs stop. Stored credentials are
-        deleted promptly, and cached Google Ads campaign data associated with the
-        disconnected account is deleted from {APP_NAME} production systems within 30 days.
+        <strong>What happens:</strong> using Option A, {APP_NAME} revokes its permission with Google
+        and deletes the stored credential at that moment. New appointments are no longer added to
+        your Google Calendar. Appointments already on your calendar are left in place, because they
+        are your own records &mdash; you can delete any of them in Google Calendar yourself. You can
+        reconnect at any time from the same card.
       </p>
 
       <h2>3. Request access, correction, or deletion of specific information</h2>
@@ -86,7 +93,7 @@ function DataDeletionDoc({ onNavigate }) {
         <li>A clear description of the information and action requested.</li>
         <li>
           Any relevant phone number, approximate call date, Agency name, or internal
-          Voicemail Leads information needed to locate the record.
+          Callback Requests information needed to locate the record.
         </li>
       </ul>
       <p>
@@ -115,9 +122,9 @@ function DataDeletionDoc({ onNavigate }) {
         issue, or defense of a claim.
       </p>
 
-      <h2>5. Internal Voicemail Lead records</h2>
+      <h2>5. Internal Callback Request records</h2>
       <p>
-        If a caller&rsquo;s information was made available as an internal Voicemail Lead
+        If a caller&rsquo;s information was made available as an internal Callback Request
         Listing, a deletion, correction, opt-out, consent-revocation, or suppression
         request may require coordination with:
       </p>
@@ -171,7 +178,7 @@ function DataDeletionDoc({ onNavigate }) {
         <li>Addressing Agent Wallet balances and Agency-Agent financial arrangements.</li>
         <li>Providing a reasonable opportunity to export available data.</li>
         <li>
-          Preserving recordings, Voicemail Lead records, suppression information, and
+          Preserving recordings, Callback Request records, suppression information, and
           transaction records that must remain for legal, consumer-protection, or dispute
           purposes.
         </li>
@@ -186,7 +193,7 @@ function DataDeletionDoc({ onNavigate }) {
       <h2>8. Information we may retain</h2>
       <ul>
         <li>
-          Invoices, tax records, payment records, Wallet ledgers, Voicemail Lead
+          Invoices, tax records, payment records, Wallet ledgers, Callback Request
           transactions, and chargeback records, generally for seven years.
         </li>
         <li>

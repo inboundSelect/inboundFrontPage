@@ -22,7 +22,7 @@ Banned from anything a visitor reads:
 | CRM, metadata, eligibility criteria | (say the actual thing in plain words) |
 | tenant, subprocessor, telephony | agency, the companies we use, phone service |
 | seat | agent |
-| Lead Marketplace, the marketplace | Voicemail Leads (see the rename below) |
+| Lead Marketplace, the marketplace, Voicemail Leads | Callback Requests (see the renames below) |
 
 There is a check for this — run it before you ship copy:
 
@@ -39,7 +39,7 @@ Only `ROUTES` / `ROUTE_ALIASES` (URL identifiers in code) and the legal document
 1. **No invented figures.** Never put a revenue number, call count, percentage lift or
    customer statistic on the site — we have not earned any of them. Illustrations may
    show the *shape* of a screen (a bar with no value, a listing with no price) and must
-   say so in a caption. Real, published rates (the plan prices, the 25% Voicemail Leads
+   say so in a caption. Real, published rates (the plan prices, the 25% Callback Requests
    share, the 15-second rule) are fine because they are things we actually charge.
 
 2. **No unearned trust badges.** We are not SOC 2 / ISO 27001 / HIPAA / PCI certified.
@@ -139,11 +139,13 @@ is scoped under `.js-reveal`, so content stays visible with JavaScript off, and
 
 ---
 
-## Voicemail Leads — the rename, and what the exchange actually is
+## Callback Requests — the renames, and what the exchange actually is
 
 The exchange was called the Lead Marketplace until September 2026. The product renamed it
 **Voicemail Leads** everywhere, down to the database (migration 185), and narrowed it at
-the same time. Four things about it are load-bearing on this site:
+the same time. On 14 September 2026 it was renamed again, to **Callback Requests** — the
+name the product's own review sheet uses — again down to the database (migration 192).
+Never write either old name. Four things about it are load-bearing on this site:
 
 - **Every listing is a voice message.** A missed call where nobody left one cannot be
   listed — the rule is enforced in four separate places in the product, including a
@@ -158,8 +160,9 @@ the same time. Four things about it are load-bearing on this site:
   brackets (0–7, 8–30, 30–90 days) and a listing moves onto the next bracket's price by
   itself. At 90 days it comes off the board.
 
-The page lives at `/voicemail-leads`, its route key is `leads`, and **`/marketplace` is
-kept as an alias** in `ROUTE_ALIASES` and in `vercel.json` so older links survive.
+The page lives at `/callback-requests`, its route key is `leads`, and **`/marketplace` and
+`/voicemail-leads` are kept as aliases** in `ROUTE_ALIASES` and in `vercel.json` so older
+links survive.
 
 ---
 
@@ -177,6 +180,20 @@ kept as an alias** in `ROUTE_ALIASES` and in `vercel.json` so older links surviv
   directly from Google's OAuth consent screen and Meta's app review. They must resolve on
   a cold request, which is why they are listed in `vercel.json`. **Add any new page to
   that route list too**, or it 404s on refresh.
+- **`sitemap.xml` is generated, not written.** The plugin in `vite.config.js` builds it
+  from `ROUTES` at build time, so adding a page there is all it takes — never hand-edit a
+  sitemap into `public/`, it only drifts. `ROUTE_ALIASES` is left out on purpose: those
+  paths render the same page at an older URL, and listing them asks Google to index one
+  page several times. For the same reason `App.jsx` resolves each page's
+  `<link rel="canonical">` through `ROUTES`, so an alias points at its real URL. A
+  canonical tag outranks a sitemap entry, so **if you add a page, it needs both** — and
+  `SITE_ORIGIN` in `lib/site.js` is the only place the public origin is spelled out.
+- **`PAGE_META` in `App.jsx` carries a title *and* a description for every page.** A page
+  missing from it silently falls back to the home page's, which is the bug this replaced:
+  index.html has one description, written for `/`, and all ten pages were serving it. Keep
+  descriptions unique, around 150 characters, and free of dollar amounts — prices belong
+  in `lib/site.js`. The structured data in `index.html` is site-wide and stays static; it
+  must contain only facts we can stand behind (no ratings, no customer counts).
 - **The `#root` fallback in `index.html`** is what a reviewer or crawler sees with
   scripts blocked. Keep it meaningful.
 - **`.site-header::before` is the veil** — near-opaque white (no blur; the flat rule

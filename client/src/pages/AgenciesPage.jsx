@@ -26,7 +26,7 @@ const CONTROLS = [
   },
   {
     Icon: IconTag,
-    title: 'What your voicemail leads sell for',
+    title: 'What your callback requests sell for',
     text: 'Put a price on the messages nobody got back to and let your own agents buy them. You set a price per product for each age bracket, and a lead moves onto the next one by itself as it ages.',
   },
   {

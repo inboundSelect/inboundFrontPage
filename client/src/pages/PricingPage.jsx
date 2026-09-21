@@ -19,7 +19,7 @@ import {
 
 const EVERY_PLAN = [
   { Icon: IconPhone, label: 'Live calls to the right agent' },
-  { Icon: IconTag, label: 'Voicemail Leads' },
+  { Icon: IconTag, label: 'Callback Requests' },
   { Icon: IconMegaphone, label: 'Advertising spend beside your calls' },
   { Icon: IconPlay, label: 'Call recordings' },
   { Icon: IconChart, label: 'Team and call reporting' },
@@ -232,7 +232,7 @@ function PricingPage({ onNavigate, onOpenModal }) {
                   { k: 'Your agents pay you', s: 'Into your Stripe account · you set the amount' },
                   { k: 'You pay us for the platform', s: 'Your plan, and only what is listed above' },
                   {
-                    k: 'Voicemail Leads sales are split',
+                    k: 'Callback Requests sales are split',
                     s: `Your agency keeps ${LEADS_SPLIT.agency} · we keep ${LEADS_SPLIT.platform}`,
                   },
                 ].map((r) => (

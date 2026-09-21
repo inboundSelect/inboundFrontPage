@@ -21,12 +21,17 @@ export const COMPANY = {
   founded: 2026,
 };
 
+/* Where this marketing site is served. The canonical origin for every public URL:
+ * it is what the sitemap lists, what each page's <link rel="canonical"> points at,
+ * and what robots.txt advertises. No trailing slash. */
+export const SITE_ORIGIN = 'https://inboundselect.com';
+
 /* Pages that have a real, shareable URL. */
 export const ROUTES = {
   home: '/',
   agencies: '/for-agencies',
   agents: '/for-agents',
-  leads: '/voicemail-leads',
+  leads: '/callback-requests',
   pricing: '/pricing',
   trust: '/trust',
   contact: '/contact',
@@ -37,21 +42,23 @@ export const ROUTES = {
 
 /* Extra inbound URLs that should resolve to a page (legal docs are linked
  * directly from Google's and Meta's review screens, so their older paths
- * must keep working). `/marketplace` is here for the same reason: it was the
- * exchange's public address until the product renamed it to Voicemail Leads
- * in September 2026, and anything already pointing at it must not break. */
+ * must keep working). `/marketplace` and `/voicemail-leads` are here for the
+ * same reason: they were the exchange's public address before each of its two
+ * renames in September 2026 (to Voicemail Leads, then to Callback Requests),
+ * and anything already pointing at either must not break. */
 export const ROUTE_ALIASES = {
   '/privacy': 'privacy',
   '/terms': 'terms',
   '/data-deletion-instructions': 'data-deletion',
   '/security': 'trust',
   '/marketplace': 'leads',
+  '/voicemail-leads': 'leads',
 };
 
 export const NAV_LINKS = [
   { page: 'agencies', label: 'For Agencies' },
   { page: 'agents', label: 'For Agents' },
-  { page: 'leads', label: 'Voicemail Leads' },
+  { page: 'leads', label: 'Callback Requests' },
   { page: 'pricing', label: 'Pricing' },
   { page: 'trust', label: 'Trust & Safety' },
   { page: 'contact', label: 'Contact' },
@@ -73,7 +80,11 @@ export const NAV_LINKS = [
  * issues those links, and appends no role or plan parameter of its own,
  * because the flow reads none. Anyone who already has an account reaches the
  * login screen from the link on that page. */
-const APP_ORIGIN = (import.meta.env.VITE_APP_URL || 'https://app.inboundselect.com')
+/* `import.meta.env?` — the optional chain is load-bearing. vite.config.js imports this
+ * file to build the sitemap from ROUTES, and there it runs in plain Node, where
+ * `import.meta` exists but has no `.env`. Without the `?` that read throws and the whole
+ * build dies. Keep it on every import.meta.env access in this file. */
+const APP_ORIGIN = (import.meta.env?.VITE_APP_URL || 'https://app.inboundselect.com')
   .replace(/\/+$/, '');
 
 export const APP_LINKS = {
@@ -116,7 +127,7 @@ export const PLANS = [
         text: `— ${AGENT_BAND.price} more per agent after that, and nothing at all past ${AGENT_BAND.cap}.`,
       },
       { strong: 'You set what your agents pay', text: 'for their monthly amount and for each call. It goes to you.' },
-      { strong: 'Sell the voicemails nobody got back to', text: 'as Voicemail Leads, at your price.' },
+      { strong: 'Sell the voicemails nobody got back to', text: 'as Callback Requests, at your price.' },
       { strong: 'Every call recorded and itemised', text: '— what it was, who took it, and what it cost.' },
     ],
     cta: 'Book a Demo',
@@ -139,7 +150,7 @@ export const PLANS = [
   },
 ];
 
-/* How a Voicemail Leads sale is split. Quoted on several pages, so it is
+/* How a Callback Requests sale is split. Quoted on several pages, so it is
  * defined once here. (Declared before ADD_ONS because ADD_ONS reads it.) */
 export const LEADS_SPLIT = { agency: '75%', platform: '25%' };
 
@@ -170,7 +181,7 @@ export const ADD_ONS = [
     note: 'Added to the Agency plan, which is how the $699 price above is made up. Your name, your colours and your own web address. Already on the Agency plan? Add it whenever you like.',
   },
   {
-    name: 'Voicemail Leads sales',
+    name: 'Callback Requests sales',
     price: `We keep ${LEADS_SPLIT.platform}`,
     note: `When one of your listed voicemails sells, your agency keeps ${LEADS_SPLIT.agency} of the sale price and we keep ${LEADS_SPLIT.platform}. Nothing is charged if nothing sells.`,
   },

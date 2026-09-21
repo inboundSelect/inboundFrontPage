@@ -117,7 +117,7 @@ const FAQS = [
   },
   {
     q: 'What happens if none of our agents are free?',
-    a: 'The caller leaves a message and the call is kept. You can put that message up as a Voicemail Lead at a price you set, and one of your own agents can listen to it and pay you for it, instead of it going to waste.',
+    a: 'The caller leaves a message and the call is kept. You can put that message up as a Callback Request at a price you set, and one of your own agents can listen to it and pay you for it, instead of it going to waste.',
   },
   {
     q: 'Who decides what our agents pay us?',
@@ -400,7 +400,7 @@ function HomePage({ onNavigate, onOpenModal }) {
               <h3 className="earn__title">Calls your team cannot get to</h3>
               <p className="earn__text">
                 When nobody is free the caller leaves a message, and that message is usually
-                written off. Instead, put it up as a Voicemail Lead at a price you choose.
+                written off. Instead, put it up as a Callback Request at a price you choose.
                 Your own agents listen to it and buy the ones they want, and{' '}
                 <strong>what would have been nothing becomes something</strong>.
               </p>
@@ -499,7 +499,7 @@ function HomePage({ onNavigate, onOpenModal }) {
                   'Join an agency already on the platform',
                   'Choose your states and the products you sell',
                   'Take live calls from people who rang in themselves',
-                  'Buy voicemail leads from your agency on quiet days',
+                  'Buy callback requests from your agency on quiet days',
                 ].map((t) => (
                   <p key={t} className="whoc__row">
                     <span className="whoc__mark"><IconCheck size={13} /></span>

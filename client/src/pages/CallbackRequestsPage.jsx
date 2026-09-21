@@ -7,8 +7,9 @@ import {
   IconBuilding, IconUser, IconRefresh, IconPlay,
 } from '../lib/icons';
 
-/* Voicemail Leads — renamed from "Lead Marketplace" when the product renamed it
- * in September 2026, and narrowed at the same time: a listing is a voice
+/* Callback Requests — renamed from "Lead Marketplace" to "Voicemail Leads" in
+ * September 2026 and narrowed at the same time, then renamed again to match the
+ * product's own "Callback Requests" wording. A listing is a voice
  * message, and a call where nobody left one cannot be listed at all. That rule
  * is enforced in four separate places in the product, so this page may state it
  * flatly.
@@ -86,7 +87,7 @@ const FAQS = [
   },
 ];
 
-function VoicemailLeadsPage({ onNavigate, onOpenModal }) {
+function CallbackRequestsPage({ onNavigate, onOpenModal }) {
   return (
     <>
       <section className="pagehero">
@@ -178,7 +179,7 @@ function VoicemailLeadsPage({ onNavigate, onOpenModal }) {
                 <span className="board__veil-ic"><IconLock size={21} /></span>
                 <h3 className="card__title" style={{ marginBottom: 0 }}>Open to members only</h3>
                 <p className="card__text">
-                  Voicemail Leads is only available to agencies and agents on
+                  Callback Requests is only available to agencies and agents on
                   InboundSelect. This is a layout preview — the listings above are
                   examples, not real leads.
                 </p>
@@ -306,7 +307,7 @@ function VoicemailLeadsPage({ onNavigate, onOpenModal }) {
       </section>
 
       <CtaBand
-        title="Open Voicemail Leads"
+        title="Open Callback Requests"
         text="It is only available to agencies and agents on the platform. Tell us which one you are and we will get you set up."
         onOpenModal={onOpenModal}
         onNavigate={onNavigate}
@@ -315,4 +316,4 @@ function VoicemailLeadsPage({ onNavigate, onOpenModal }) {
   );
 }
 
-export default VoicemailLeadsPage;
+export default CallbackRequestsPage;

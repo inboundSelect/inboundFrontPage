@@ -19,7 +19,7 @@ const GETS = [
   },
   {
     Icon: IconTag,
-    title: 'Voicemail leads on quiet days',
+    title: 'Callback requests on quiet days',
     text: 'Browse the messages your agency could not get back to. Play each one before you decide, filter by state, product and how long ago they rang, and buy the ones that suit your book.',
   },
   {
@@ -77,7 +77,7 @@ const FAQS = [
   },
   {
     q: 'Can I buy leads instead of waiting for a call?',
-    a: 'Yes. Voicemail Leads is always open, and every lead on it is a voice message you can play in full before you spend anything — along with the state, the product and how long ago they rang. The phone number appears as soon as the purchase goes through.',
+    a: 'Yes. Callback Requests is always open, and every lead on it is a voice message you can play in full before you spend anything — along with the state, the product and how long ago they rang. The phone number appears as soon as the purchase goes through.',
   },
   {
     q: 'What happens if I want to leave?',
@@ -105,7 +105,7 @@ function AgentsPage({ onNavigate, onOpenModal }) {
               <IconArrowRight size={17} />
             </button>
             <button className="btn btn--ghost btn--lg" onClick={() => onNavigate('leads')}>
-              See Voicemail Leads
+              See Callback Requests
             </button>
           </div>
         </div>
@@ -127,7 +127,7 @@ function AgentsPage({ onNavigate, onOpenModal }) {
               {[
                 ['No dialling lists', 'The call arrives on your screen. You accept it and you are connected.'],
                 ['No cold openings', 'They asked to speak to someone about the exact product you sell.'],
-                ['No wasted days', 'When calls are slow, listen through the voicemail leads and work a few of those instead.'],
+                ['No wasted days', 'When calls are slow, listen through the callback requests and work a few of those instead.'],
               ].map(([k, v]) => (
                 <p key={k} className="checks__item">
                   <span className="checks__mark"><IconCheck size={13} /></span>

@@ -7,4 +7,4 @@ export const WEBSITE = 'https://inboundselect.com';
 export const CONTACT_EMAIL = 'support@inboundselect.com';
 export const PHONE = '(727) 248-2830';
 export const EFFECTIVE_DATE = 'June 1, 2026';
-export const LAST_UPDATED = 'July 14, 2026';
+export const LAST_UPDATED = 'September 21, 2026';

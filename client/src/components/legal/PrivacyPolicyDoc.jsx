@@ -8,7 +8,7 @@ function PrivacyPolicyDoc({ onNavigate }) {
         (&ldquo;Inbound Select,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;),
         collects, uses, discloses, and protects information in connection with{' '}
         <a href={WEBSITE} target="_blank" rel="noopener noreferrer">inboundselect.com</a> and the
-        related applications, dashboards, call-routing tools, internal Voicemail Leads feature, and
+        related applications, dashboards, call-routing tools, internal Callback Requests feature, and
         services (collectively, the &ldquo;Platform&rdquo;).
       </p>
       <p>
@@ -69,14 +69,14 @@ function PrivacyPolicyDoc({ onNavigate }) {
         to recordings and transcripts as part of the Platform.
       </p>
 
-      <h3>2.5 Follow-up and internal Voicemail Leads information</h3>
+      <h3>2.5 Follow-up and internal Callback Requests information</h3>
       <p>
         The Platform may allow an Agency and its Agents to create follow-up records or make Voicemail
-        Lead Listings available through the internal Voicemail Leads feature. A Voicemail Lead Listing
+        Lead Listings available through the internal Callback Requests feature. A Callback Request Listing
         is a record of an inbound call placed to that Agency&rsquo;s own tracking number that was not
         answered by an Agent and on which the caller left a recorded voice message of at least five
         seconds. Information is available only to eligible Agents registered within the same Agency
-        organization that supplied the record. The Platform does not make Voicemail Lead Listings
+        organization that supplied the record. The Platform does not make Callback Request Listings
         available to another Agency or to Agents outside the originating Agency organization.
         Depending on the listing and Agency configuration, information made available may include the
         consumer&rsquo;s phone number, inquiry date and time, state, product category, call outcome,
@@ -91,13 +91,34 @@ function PrivacyPolicyDoc({ onNavigate }) {
 
       <h3>2.6 Advertising and integration data</h3>
       <p>
-        If an Agency connects Google Ads, Meta Ads, a calendar, CRM, or another integration, we may
-        receive account identifiers, campaign names, spend, impressions, clicks, conversions,
-        calendar information, or other data authorized by the Agency. Google and Meta advertising
-        access is intended to be read-only unless we clearly state otherwise.
+        If an Agency connects Meta Ads or another advertising integration, we may receive account
+        identifiers, campaign names, spend, impressions, clicks, conversions, or other data
+        authorized by the Agency. Advertising access is read-only unless we clearly state otherwise.
       </p>
 
-      <h3>2.7 Usage, device, and website information</h3>
+      <h3>2.7 Google Calendar</h3>
+      <p>
+        An Agent may choose to connect a Google Calendar so that appointments booked in the Platform
+        appear on it. Connecting is optional, is done by the individual Agent, and is never required
+        to use the Platform. Nothing is connected on an Agent&rsquo;s behalf by an Agency or by us.
+      </p>
+      <p>
+        When an Agent connects, Google gives us permission to view and edit events on that
+        Agent&rsquo;s calendars, and we receive the Google account email address so the Agent can see
+        which account is connected. We use this permission for two things only:
+      </p>
+      <ul>
+        <li>Creating, updating, and deleting the calendar entries for appointments the Agent schedules in the Platform.</li>
+        <li>Reading events in a selected date range so the Agent&rsquo;s appointment calendar can show existing commitments and avoid double-booking.</li>
+      </ul>
+      <p>
+        We do not read, copy, or store the contents of an Agent&rsquo;s other calendar events beyond
+        what is needed to display that date range, and we do not share calendar information with the
+        Agency, with other Agents, or with any third party. Section 4 describes the further limits we
+        accept on all Google data.
+      </p>
+
+      <h3>2.8 Usage, device, and website information</h3>
       <p>
         We may collect IP address, browser and device type, operating system, pages viewed, feature
         interactions, session information, authentication cookies, diagnostic logs, security events,
@@ -106,20 +127,20 @@ function PrivacyPolicyDoc({ onNavigate }) {
 
       <h2>3. How we use information</h2>
       <ul>
-        <li>Provide, operate, maintain, and improve call routing, recording, billing, Voicemail Leads, analytics, and administrative features.</li>
+        <li>Provide, operate, maintain, and improve call routing, recording, billing, Callback Requests, analytics, and administrative features.</li>
         <li>Confirm eligibility, state licensing settings, routing rules, and organizational access.</li>
-        <li>Process subscriptions, Wallet transactions, usage charges, Voicemail Lead transactions, invoices, and payment disputes.</li>
+        <li>Process subscriptions, Wallet transactions, usage charges, Callback Request transactions, invoices, and payment disputes.</li>
         <li>Display call, campaign, and performance analytics to authorized users.</li>
-        <li>Enable Agency-directed follow-up workflows and internal Voicemail Lead transactions within the originating Agency organization.</li>
+        <li>Enable Agency-directed follow-up workflows and internal Callback Request transactions within the originating Agency organization.</li>
         <li>Provide customer support and communicate about accounts or service changes.</li>
         <li>Detect and prevent fraud, abuse, unauthorized access, and security incidents.</li>
         <li>Comply with law, respond to legal process, enforce agreements, and resolve disputes.</li>
         <li>Create aggregated or de-identified information for analytics, capacity planning, and product improvement.</li>
       </ul>
       <p>
-        We do not use Google or Meta advertising data for behavioral advertising, credit decisions,
-        or model training. We do not independently determine that a consumer should receive an
-        outbound sales call or text.
+        We do not use Google Calendar data or Meta advertising data for behavioral advertising,
+        credit decisions, or model training. We do not independently determine that a consumer
+        should receive an outbound sales call or text.
       </p>
 
       <h2 id="google">4. Google API Services</h2>
@@ -134,6 +155,48 @@ function PrivacyPolicyDoc({ onNavigate }) {
         security, or complete a disclosed business transaction; and do not allow human access except
         with affirmative permission, for security, to comply with law, or where the information is
         aggregated and anonymized.
+      </p>
+
+      <h3>4.1 What we request, and why</h3>
+      <p>
+        Google Calendar is the only Google service the Platform connects to, and we request a single
+        permission for it:
+      </p>
+      <ul>
+        <li>
+          <strong>View and edit events on all your calendars</strong>{' '}
+          (<code>.../auth/calendar.events</code>) &mdash; so the Platform can add an appointment an
+          Agent schedules, change it when the Agent reschedules, remove it when the Agent cancels,
+          and show the Agent the events already in a chosen date range so they do not double-book.
+        </li>
+      </ul>
+      <p>
+        We do not request permission to create, share, or delete calendars themselves, to change
+        sharing settings, or to read any other Google service. An Agent&rsquo;s Gmail, Contacts,
+        Drive, and Google Ads data are not accessible to the Platform and are never requested.
+      </p>
+
+      <h3>4.2 How Google data is stored and protected</h3>
+      <p>
+        The access credential Google issues is encrypted before it is stored, using AES-256-GCM with
+        a key held outside the database. Calendar events retrieved for a date range are shown to the
+        Agent who connected the calendar and are not stored as a copy of the Agent&rsquo;s calendar.
+        We keep the Google account email address so the Agent can confirm which account is connected,
+        and the identifier of each event the Platform itself created so it can be updated or removed
+        later.
+      </p>
+
+      <h3>4.3 Disconnecting</h3>
+      <p>
+        An Agent can disconnect at any time from <em>Profile</em> &rarr; <em>Google Calendar</em> in
+        the Platform. Disconnecting revokes our permission with Google immediately and deletes the
+        stored credential. Appointments already written to the Agent&rsquo;s calendar are left in
+        place, because they are the Agent&rsquo;s own records. An Agent may also revoke access
+        directly from their{' '}
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
+          Google Account permissions page
+        </a>. Full instructions are in the{' '}
+        <button className="legal__link" onClick={() => onNavigate('data-deletion')}>Data Deletion Instructions</button>.
       </p>
 
       <h2>5. Meta Platform Data</h2>
@@ -154,19 +217,19 @@ function PrivacyPolicyDoc({ onNavigate }) {
         metrics, account information, and billing data for users within the same organization.
       </p>
 
-      <h3>6.2 Internal Voicemail Leads access</h3>
+      <h3>6.2 Internal Callback Requests access</h3>
       <p>
-        Where an Agency enables Voicemail Leads, information associated with an unanswered inbound
+        Where an Agency enables Callback Requests, information associated with an unanswered inbound
         call on which the caller left a recorded voice message of at least five seconds may be made
         available only to eligible Agents registered within that same Agency
         organization. The originating Agency determines whether to list the information, which of its
         Agents may access it, the information included, and any associated Wallet price or charge.
         Inbound Select provides the technical and transaction infrastructure and may receive a
-        platform or transaction fee. Inbound Select does not use Voicemail Leads to transfer
+        platform or transaction fee. Inbound Select does not use Callback Requests to transfer
         caller information from one Agency organization to another.
       </p>
       <p>
-        Access to a Voicemail Lead Listing does not guarantee or independently create permission
+        Access to a Callback Request Listing does not guarantee or independently create permission
         for an Agent to contact the consumer. The originating Agency and purchasing Agent must
         independently verify a lawful basis before initiating calls, texts, prerecorded
         communications, or other follow-up.
@@ -194,9 +257,9 @@ function PrivacyPolicyDoc({ onNavigate }) {
         requirements.
       </p>
 
-      <h2>7. Internal Voicemail Leads characterization</h2>
+      <h2>7. Internal Callback Requests characterization</h2>
       <p>
-        Voicemail Leads is an internal feature of the originating Agency organization. Inbound
+        Callback Requests is an internal feature of the originating Agency organization. Inbound
         Select does not independently originate consumer inquiries and does not distribute Voicemail
         Lead Listings to unrelated Agencies or their Agents. The originating Agency remains
         responsible for the collection, internal availability, permitted use, and follow-up
@@ -244,7 +307,8 @@ function PrivacyPolicyDoc({ onNavigate }) {
         <li>Call metadata, recordings, transcripts, and notes: according to Agency configuration, contractual terms, active disputes, and legal requirements.</li>
         <li>Security and administrative logs: generally up to 24 months, subject to operational and legal needs.</li>
         <li>Support records: generally up to three years after resolution.</li>
-        <li>Google and Meta credentials: deleted promptly after disconnection or revocation; cached campaign data is deleted from production systems within 30 days.</li>
+        <li>Google Calendar credentials: revoked with Google and deleted from our systems at the moment an Agent disconnects.</li>
+        <li>Meta credentials: deleted promptly after disconnection or revocation; cached campaign data is deleted from production systems within 30 days.</li>
         <li>Backups: deleted information may remain in encrypted backups for up to 35 days before normal cycling removes it.</li>
       </ul>
       <p>

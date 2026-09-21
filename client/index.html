@@ -27,6 +27,59 @@
 
     <meta name="facebook-domain-verification" content="7wf7r1r4u84xwlxf7aien3v1ptkj2q" />
 
+    <!-- Structured data. Tells Google which real-world company this site belongs to, so
+         the brand, logo and contact details resolve to one entity instead of being
+         guessed per page. Site-wide and static on purpose: nothing here changes between
+         pages, and the per-page signals (title, description, canonical) are set in
+         App.jsx instead.
+
+         Every field is a fact we can stand behind — the entity name and address are the
+         ones in the legal documents. Do not add aggregateRating, review counts, customer
+         numbers or awards: Google penalises invented structured data, and the site has a
+         standing rule against figures we have not earned. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://inboundselect.com/#organization",
+            "name": "InboundSelect",
+            "legalName": "INBOUND SELECT LLC",
+            "url": "https://inboundselect.com",
+            "logo": "https://inboundselect.com/assets/inboundselect-mark.png",
+            "email": "support@inboundselect.com",
+            "telephone": "+1-727-248-2830",
+            "foundingDate": "2026",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "1520 Old Mill Rd",
+              "addressLocality": "East Lansing",
+              "addressRegion": "MI",
+              "postalCode": "48823",
+              "addressCountry": "US"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "support@inboundselect.com",
+              "telephone": "+1-727-248-2830",
+              "areaServed": "US",
+              "availableLanguage": "English"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://inboundselect.com/#website",
+            "url": "https://inboundselect.com",
+            "name": "InboundSelect",
+            "publisher": { "@id": "https://inboundselect.com/#organization" },
+            "inLanguage": "en-US"
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
